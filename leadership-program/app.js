@@ -16,10 +16,12 @@
   const nextBtn = document.getElementById('nextBtn');
   const sidePrevBtn = document.getElementById('sidePrevBtn');
   const sideNextBtn = document.getElementById('sideNextBtn');
-  const modeBookletBtn = document.getElementById('modeBookletBtn');
-  const modeScrollBtn = document.getElementById('modeScrollBtn');
-  const langKaBtn = document.getElementById('langKaBtn');
-  const langEnBtn = document.getElementById('langEnBtn');
+  const modeToggleBtn = document.getElementById('modeToggleBtn');
+  const modeIconScroll = document.getElementById('modeIconScroll');
+  const modeIconBooklet = document.getElementById('modeIconBooklet');
+  const modeToggleLabel = document.getElementById('modeToggleLabel');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const langToggleLabel = document.getElementById('langToggleLabel');
   const spreadToggleBtn = document.getElementById('spreadToggleBtn');
   const spreadToggleLabel = document.getElementById('spreadToggleLabel');
   const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -453,8 +455,9 @@
 
     // Update UI chrome labels
     const t = UI_TEXT[currentLang];
-    modeBookletBtn.textContent = t.booklet;
-    modeScrollBtn.textContent = t.scroll;
+    updateModeButtonText();
+    if (langToggleLabel) langToggleLabel.textContent = currentLang === 'ka' ? 'ENG' : 'ქარ';
+    if (langToggleBtn) langToggleBtn.classList.toggle('active', currentLang === 'en');
     if (spreadToggleLabel) spreadToggleLabel.textContent = t.spread;
     if (tocOpenLabel) tocOpenLabel.textContent = t.contents;
     if (tocTitle) tocTitle.textContent = t.tocTitle;
@@ -462,8 +465,6 @@
     nextBtn.textContent = t.next;
     if (restartBtn) restartBtn.textContent = t.restart;
 
-    langKaBtn.classList.toggle('active', currentLang === 'ka');
-    langEnBtn.classList.toggle('active', currentLang === 'en');
     updateThemeButtonText();
 
     try {
@@ -624,37 +625,48 @@
     tocBackdrop.classList.remove('open');
   }
 
+  function updateModeButtonText() {
+    const t = UI_TEXT[currentLang];
+    const isScroll = mode === 'scroll';
+    if (modeIconScroll && modeIconBooklet && modeToggleLabel) {
+      modeIconScroll.style.display = isScroll ? 'none' : 'block';
+      modeIconBooklet.style.display = isScroll ? 'block' : 'none';
+      modeToggleLabel.textContent = isScroll ? t.booklet : t.scroll;
+    }
+    if (modeToggleBtn) {
+      modeToggleBtn.classList.toggle('active', isScroll);
+    }
+  }
+
   /* Event Bindings */
   prevBtn.addEventListener('click', prevPage);
   nextBtn.addEventListener('click', nextPage);
   sidePrevBtn.addEventListener('click', prevPage);
   sideNextBtn.addEventListener('click', nextPage);
 
-  modeBookletBtn.addEventListener('click', () => {
-    mode = 'booklet';
-    modeBookletBtn.classList.add('active');
-    modeScrollBtn.classList.remove('active');
-    render(true);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  });
+  if (modeToggleBtn) {
+    modeToggleBtn.addEventListener('click', () => {
+      if (mode === 'booklet') {
+        mode = 'scroll';
+        updateModeButtonText();
+        render(false);
+        setTimeout(() => {
+          pages[currentPage - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      } else {
+        mode = 'booklet';
+        updateModeButtonText();
+        render(true);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    });
+  }
 
-  modeScrollBtn.addEventListener('click', () => {
-    mode = 'scroll';
-    modeScrollBtn.classList.add('active');
-    modeBookletBtn.classList.remove('active');
-    render(false);
-    setTimeout(() => {
-      pages[currentPage - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 50);
-  });
-
-  langKaBtn.addEventListener('click', () => {
-    if (currentLang !== 'ka') applyLanguage('ka', true);
-  });
-
-  langEnBtn.addEventListener('click', () => {
-    if (currentLang !== 'en') applyLanguage('en', true);
-  });
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ka' ? 'en' : 'ka', true);
+    });
+  }
 
   spreadToggleBtn.addEventListener('click', () => {
     spreadMode = !spreadMode;
