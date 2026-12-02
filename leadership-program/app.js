@@ -288,35 +288,57 @@
     }
   }
 
-  let lastClickMs = 0;
-  function playTypeClick() {
+  let twTypingAudio = null;
+  let pageVoiceAudio = null;
+
+  function startTwTypingAudio() {
     if (!soundEnabled || isSealed) return;
-    const now = performance.now();
-    if (now - lastClickMs < 42) return;
-    lastClickMs = now;
     try {
-      const ctx = getAudioCtx();
-      if (!ctx || ctx.state !== 'running') return;
-      const t = ctx.currentTime;
-      const len = Math.floor(ctx.sampleRate * 0.008);
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+      if (!twTypingAudio) {
+        twTypingAudio = new Audio('assets/typewriter.mp3');
+        twTypingAudio.loop = true;
       }
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(1900 + Math.random() * 500, t);
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.045, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.008);
-      src.connect(bp);
-      bp.connect(gain);
-      gain.connect(ctx.destination);
-      src.start(t);
+      twTypingAudio.volume = 0.065; // Quiet, gentle Metaphora typewriter texture
+      twTypingAudio.currentTime = 0;
+      const p = twTypingAudio.play();
+      if (p !== undefined) p.catch(() => {});
     } catch (_) {}
+  }
+
+  function stopTwTypingAudio() {
+    if (!twTypingAudio) return;
+    try {
+      twTypingAudio.pause();
+      twTypingAudio.currentTime = 0;
+    } catch (_) {}
+  }
+
+  function stopPageNarration() {
+    if (!pageVoiceAudio) return;
+    try {
+      pageVoiceAudio.pause();
+      pageVoiceAudio.currentTime = 0;
+    } catch (_) {}
+  }
+
+  function playPageNarration(pageNum, lang) {
+    stopPageNarration();
+    if (!soundEnabled || isSealed || mode !== 'booklet') return;
+    const file = `assets/audio/${lang}/page-${String(pageNum).padStart(2, '0')}.mp3`;
+    try {
+      if (!pageVoiceAudio) {
+        pageVoiceAudio = new Audio();
+      }
+      pageVoiceAudio.src = file;
+      pageVoiceAudio.volume = 0.92;
+      pageVoiceAudio.currentTime = 0;
+      const p = pageVoiceAudio.play();
+      if (p !== undefined) p.catch(() => {});
+    } catch (_) {}
+  }
+
+  function playTypeClick() {
+    // Replaced by real Metaphora typewriter.mp3 synced to typing lifecycle
   }
 
   /* ========================================================================
@@ -392,6 +414,7 @@
   function finishAllTyping() {
     typingSessionId += 1;
     clearTypingTimers();
+    stopTwTypingAudio();
     isTyping = false;
     pages.forEach(restorePageContent);
   }
@@ -441,6 +464,7 @@
       if (sessionId !== typingSessionId) return;
       if (idx >= items.length) {
         isTyping = false;
+        stopTwTypingAudio();
         return;
       }
 
@@ -508,7 +532,9 @@
     const visiblePages = pages.filter(
       (p) => p.classList.contains('is-current') || p.classList.contains('is-pair')
     );
+    startTwTypingAudio();
     visiblePages.forEach((p) => typePageElements(p, sessionId));
+    playPageNarration(currentPage, currentLang);
   }
 
   bookletEl.addEventListener('click', (e) => {
@@ -516,7 +542,10 @@
     if (isTyping) finishAllTyping();
   });
 
-  window.addEventListener('beforeprint', finishAllTyping);
+  window.addEventListener('beforeprint', () => {
+    finishAllTyping();
+    stopPageNarration();
+  });
 
   /* ========================================================================
      Language Switcher (KA / EN)
@@ -676,6 +705,7 @@
       animateVisiblePages();
     } else if (mode === 'scroll') {
       finishAllTyping();
+      stopPageNarration();
     }
   }
 
@@ -785,7 +815,14 @@
   if (soundToggleBtn) {
     soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      if (soundEnabled) getAudioCtx();
+      if (soundEnabled) {
+        getAudioCtx();
+        if (isTyping) startTwTypingAudio();
+        playPageNarration(currentPage, currentLang);
+      } else {
+        stopTwTypingAudio();
+        stopPageNarration();
+      }
       updateSoundButtonText();
       try {
         localStorage.setItem('metaphora_sound', soundEnabled ? 'on' : 'off');
