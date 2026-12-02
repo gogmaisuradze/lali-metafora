@@ -265,7 +265,6 @@
   }
 
   try {
-    if (localStorage.getItem('metaphora_theme') === 'light') isLightTheme = true;
     if (localStorage.getItem('metaphora_lang') === 'en') currentLang = 'en';
     if (localStorage.getItem('metaphora_sound') === 'off') soundEnabled = false;
   } catch (_) {}

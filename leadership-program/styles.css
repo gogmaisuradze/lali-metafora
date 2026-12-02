@@ -2296,11 +2296,13 @@ body.theme-light .env-flyer-motto {
    ========================================================================== */
 .vertical-menu {
   position: fixed;
-  top: calc(var(--topbar-h) + 14px);
-  left: 20px;
+  top: calc(var(--topbar-h) + 16px);
+  left: 16px;
+  right: auto;
   z-index: 95;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
 
