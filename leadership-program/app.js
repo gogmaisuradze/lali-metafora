@@ -361,11 +361,9 @@
       const el = items[idx++];
       const origHtml = el.dataset.origHtml || '';
       const tokens = tokenizeHtml(origHtml);
-      const visibleLen = tokens.filter((t) => t.type === 'char').length;
 
       const isHeading = el.matches('h1, h2, .cover-title-ka, .split-title-ka, .eyebrow-label, .cover-kicker, .cover-motto, .reflection-motto, .backcover-brand');
-      const stepDelay = isHeading ? 18 : 11;
-      const charsPerTick = isHeading ? 1 : (visibleLen > 90 ? 4 : visibleLen > 40 ? 3 : 2);
+      const baseSpeed = isHeading ? 28 : 22;
 
       el.classList.remove('tw-pending');
       el.classList.add('tw-typing');
@@ -375,24 +373,32 @@
 
       function tick() {
         if (sessionId !== typingSessionId) return;
-        let emitted = 0;
-        while (tPos < tokens.length && emitted < charsPerTick) {
+        let lastChar = '';
+        // Emit exactly 1 visible character per tick (matching metaphora.ge cadence)
+        while (tPos < tokens.length) {
           const tok = tokens[tPos++];
           built += tok.val;
-          if (tok.type === 'char') emitted++;
+          if (tok.type === 'char') {
+            lastChar = tok.val;
+            break;
+          }
         }
+        // Flush any immediately following HTML tags atomically
         while (tPos < tokens.length && tokens[tPos].type === 'tag') {
           built += tokens[tPos++].val;
         }
         el.innerHTML = built;
 
         if (tPos < tokens.length) {
-          const timerId = setTimeout(tick, stepDelay);
+          let delay = baseSpeed;
+          if (lastChar === '.' || lastChar === '!' || lastChar === '?') delay = 90;
+          else if (lastChar === ',' || lastChar === ';' || lastChar === ':' || lastChar === '—') delay = 45;
+          const timerId = setTimeout(tick, delay);
           typingTimers.push(timerId);
         } else {
           el.innerHTML = origHtml;
           el.classList.remove('tw-typing');
-          const pauseId = setTimeout(typeNextElement, isHeading ? 55 : 22);
+          const pauseId = setTimeout(typeNextElement, isHeading ? 110 : 60);
           typingTimers.push(pauseId);
         }
       }
