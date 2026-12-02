@@ -33,12 +33,20 @@
   const tocCloseBtn = document.getElementById('tocCloseBtn');
   const brandHomeBtn = document.getElementById('brandHomeBtn');
   const restartBtn = document.getElementById('restartBtn');
+  const sealOverlay = document.getElementById('sealOverlay');
+  const envelopeScene = document.getElementById('envelopeScene');
+  const envelopeStage = document.getElementById('envelopeStage');
+  const waxSealBtn = document.getElementById('waxSealBtn');
+  const envHint = document.getElementById('envHint');
+  const envFlyerKa = document.getElementById('envFlyerKa');
 
   let currentPage = 1;
   let mode = 'booklet'; // 'booklet' | 'scroll'
   let spreadMode = false;
   let isLightTheme = false;
   let currentLang = 'ka'; // 'ka' | 'en'
+  let isSealed = !!sealOverlay;
+  let sealOpening = false;
 
   /* ========================================================================
      Full Executive English Translation Dictionary (All 14 Pages)
@@ -464,6 +472,8 @@
     prevBtn.textContent = t.prev;
     nextBtn.textContent = t.next;
     if (restartBtn) restartBtn.textContent = t.restart;
+    if (envHint) envHint.textContent = currentLang === 'en' ? 'Tap the seal to open' : 'დააჭირეთ ბეჭედს გასახსნელად';
+    if (envFlyerKa) envFlyerKa.textContent = currentLang === 'en' ? 'Executive Edition · Tbilisi' : 'ლიდერობის ადამიანური განზომილება';
 
     updateThemeButtonText();
 
@@ -728,13 +738,114 @@
 
   window.addEventListener('resize', () => render(false));
 
+  /* ========================================================================
+     Wax-Seal Envelope Opening Sequence
+     ======================================================================== */
+  function playWaxCrackSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const t = ctx.currentTime;
+
+      // Crisp short wax snap
+      const snapLen = Math.floor(ctx.sampleRate * 0.045);
+      const snapBuf = ctx.createBuffer(1, snapLen, ctx.sampleRate);
+      const snapData = snapBuf.getChannelData(0);
+      for (let i = 0; i < snapLen; i++) {
+        snapData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (snapLen * 0.18));
+      }
+      const snapSrc = ctx.createBufferSource();
+      snapSrc.buffer = snapBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1400, t);
+      bp.Q.setValueAtTime(1.4, t);
+      const snapGain = ctx.createGain();
+      snapGain.gain.setValueAtTime(0.28, t);
+      snapGain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      snapSrc.connect(bp);
+      bp.connect(snapGain);
+      snapGain.connect(ctx.destination);
+      snapSrc.start(t);
+
+      // Soft paper slide as flyer rises (at +0.72s)
+      const slideLen = Math.floor(ctx.sampleRate * 0.42);
+      const slideBuf = ctx.createBuffer(1, slideLen, ctx.sampleRate);
+      const slideData = slideBuf.getChannelData(0);
+      for (let i = 0; i < slideLen; i++) {
+        const env = Math.sin((i / slideLen) * Math.PI);
+        slideData[i] = (Math.random() * 2 - 1) * env * 0.12;
+      }
+      const slideSrc = ctx.createBufferSource();
+      slideSrc.buffer = slideBuf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(950, t + 0.72);
+      const slideGain = ctx.createGain();
+      slideGain.gain.setValueAtTime(0.18, t + 0.72);
+      slideSrc.connect(lp);
+      lp.connect(slideGain);
+      slideGain.connect(ctx.destination);
+      slideSrc.start(t + 0.72);
+    } catch (_) {}
+  }
+
+  function dismissEnvelopeImmediately() {
+    isSealed = false;
+    sealOpening = false;
+    document.body.classList.remove('is-sealed');
+    if (sealOverlay) sealOverlay.classList.add('is-hidden');
+  }
+
+  function triggerSealOpen() {
+    if (!isSealed || sealOpening || !envelopeScene || !sealOverlay) return;
+    sealOpening = true;
+    playWaxCrackSound();
+
+    // 1. Crack & break the wax seal
+    envelopeScene.classList.add('state-cracking');
+
+    // 2. Open the envelope flap in 3D
+    setTimeout(() => {
+      envelopeScene.classList.add('state-flap-open');
+    }, 340);
+
+    // 3. Flyer glides upward out of the envelope
+    setTimeout(() => {
+      envelopeScene.classList.add('state-rising');
+    }, 760);
+
+    // 4. Seamless transition into Page 1 + start Metaphora typewriter
+    setTimeout(() => {
+      envelopeScene.classList.add('state-reveal');
+      document.body.classList.remove('is-sealed');
+      sealOverlay.classList.add('is-hidden');
+      isSealed = false;
+      render(true);
+    }, 1520);
+  }
+
+  if (waxSealBtn) {
+    waxSealBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerSealOpen();
+    });
+  }
+  if (envelopeStage) {
+    envelopeStage.addEventListener('click', triggerSealOpen);
+  }
+
   /* Restore page from hash if present */
   const hashMatch = window.location.hash.match(/^#page-(\d+)$/);
   if (hashMatch) {
     const parsed = parseInt(hashMatch[1], 10);
-    if (parsed >= 1 && parsed <= totalPages) currentPage = parsed;
+    if (parsed >= 1 && parsed <= totalPages) {
+      currentPage = parsed;
+      if (parsed > 1) dismissEnvelopeImmediately();
+    }
   }
 
   applyTheme(isLightTheme);
-  applyLanguage(currentLang, true);
+  applyLanguage(currentLang, !isSealed);
 })();

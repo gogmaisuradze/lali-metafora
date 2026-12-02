@@ -13,7 +13,72 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+Georgian:wght@300;400;500;600&family=Noto+Serif+Georgian:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="mode-booklet">
+<body class="mode-booklet is-sealed">
+
+  <!-- Luxury Wax-Seal Envelope Intro Overlay -->
+  <div class="seal-overlay" id="sealOverlay" role="dialog" aria-modal="true" aria-label="ბუკლეტის გახსნა">
+    <div class="envelope-scene" id="envelopeScene">
+      <p class="env-kicker">Metaphora Presents</p>
+
+      <div class="envelope-stage" id="envelopeStage">
+        <!-- Envelope Back Pocket -->
+        <div class="env-back"></div>
+
+        <!-- Rising Presentation Flyer Card inside the Envelope -->
+        <div class="env-flyer" id="envFlyer">
+          <div class="env-flyer-inner">
+            <span class="env-flyer-diamond"></span>
+            <p class="env-flyer-kicker">METAPHORA PRESENTS</p>
+            <h2 class="env-flyer-title">The Human Side<br />of Leadership</h2>
+            <p class="env-flyer-ka" id="envFlyerKa">ლიდერობის ადამიანური განზომილება</p>
+            <div class="env-flyer-rule"></div>
+            <p class="env-flyer-motto">Leadership begins within.</p>
+          </div>
+        </div>
+
+        <!-- Envelope Front Pocket Folds (Left, Right, Bottom) -->
+        <div class="env-front">
+          <div class="env-fold-left"></div>
+          <div class="env-fold-right"></div>
+          <div class="env-fold-bottom"></div>
+          <div class="env-front-seam"></div>
+        </div>
+
+        <!-- Envelope Top Triangular Flap (Opens in 3D) -->
+        <div class="env-flap-wrap">
+          <div class="env-flap">
+            <div class="env-flap-face env-flap-outer"></div>
+            <div class="env-flap-face env-flap-inner"></div>
+          </div>
+        </div>
+
+        <!-- Sculpted 3D Wax Seal (Splits into 2 Halves on Tap!) -->
+        <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="დააჭირეთ ბეჭედს გასახსნელად">
+          <span class="seal-glow" aria-hidden="true"></span>
+          <span class="seal-particles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="seal-half seal-left" aria-hidden="true">
+            <span class="seal-rim">
+              <span class="seal-ring">
+                <span class="seal-monogram">M</span>
+              </span>
+            </span>
+          </span>
+          <span class="seal-half seal-right" aria-hidden="true">
+            <span class="seal-rim">
+              <span class="seal-ring">
+                <span class="seal-monogram">M</span>
+              </span>
+            </span>
+          </span>
+          <span class="seal-crack-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p class="env-hint" id="envHint">დააჭირეთ ბეჭედს გასახსნელად</p>
+    </div>
+  </div>
 
   <!-- Top Navigation Chrome -->
   <header class="topbar" role="banner">

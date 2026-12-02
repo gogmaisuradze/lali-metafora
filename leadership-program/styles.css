@@ -1794,6 +1794,504 @@ body.theme-light .gold-cta:hover {
 }
 
 /* ==========================================================================
+   Luxury Wax-Seal Envelope Opening Animation
+   ========================================================================== */
+body.is-sealed {
+  overflow: hidden;
+}
+
+body.is-sealed .topbar,
+body.is-sealed .bottombar,
+body.is-sealed .side-arrow,
+body.is-sealed .stage {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topbar,
+.bottombar,
+.side-arrow,
+.stage {
+  transition: opacity 0.65s var(--ease-editorial);
+}
+
+.seal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 42%, rgba(28, 78, 67, 0.36), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 50% 70%, rgba(229, 131, 72, 0.1), transparent 70%),
+    #07120E;
+  transition: opacity 0.65s var(--ease-editorial), visibility 0.65s ease;
+}
+
+.seal-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 390px;
+}
+
+.env-kicker {
+  font-family: var(--font-ka-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.9;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.envelope-scene.state-rising .env-kicker,
+.envelope-scene.state-rising .env-hint {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.envelope-stage {
+  position: relative;
+  width: min(350px, 88vw);
+  aspect-ratio: 350 / 236;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.65));
+  transition: transform 0.7s var(--ease-editorial), opacity 0.55s ease;
+}
+
+.envelope-scene.state-reveal .envelope-stage {
+  transform: translateY(42px) scale(0.95);
+  opacity: 0;
+}
+
+/* Envelope Back Wall */
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #0E221C 0%, #091612 100%);
+  border: 1px solid rgba(229, 131, 72, 0.28);
+  z-index: 1;
+}
+
+/* Rising Flyer Card tucked inside the envelope */
+.env-flyer {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 8%;
+  height: 86%;
+  z-index: 2;
+  border-radius: 4px;
+  background: linear-gradient(170deg, #132C24 0%, #0B1B16 100%);
+  border: 1px solid rgba(229, 131, 72, 0.46);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  transform: translateY(8px) scale(0.96);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+}
+
+.envelope-scene.state-rising .env-flyer {
+  z-index: 6;
+  transform: translateY(-130px) scale(1.07);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(240, 163, 115, 0.4);
+}
+
+.envelope-scene.state-reveal .env-flyer {
+  z-index: 6;
+  transform: translateY(-170px) scale(1.18);
+}
+
+.env-flyer-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.env-flyer-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.env-flyer-kicker {
+  font-size: 8px;
+  letter-spacing: 0.32em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.env-flyer-title {
+  font-family: var(--font-en-serif);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: #F6F9F8;
+}
+
+.env-flyer-ka {
+  font-family: var(--font-ka-serif);
+  font-size: 10.5px;
+  color: var(--gold-light);
+}
+
+.env-flyer-rule {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 2px 0;
+}
+
+.env-flyer-motto {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: rgba(246, 249, 248, 0.8);
+}
+
+/* Front Pocket Folds (Covers the bottom of the rising flyer) */
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 6px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.env-fold-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #16332A 0%, #0F231D 100%);
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+}
+
+.env-fold-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(235deg, #153028 0%, #0D1F19 100%);
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+}
+
+.env-fold-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1A3B31 0%, #10251F 100%);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.env-front-seam {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(229, 131, 72, 0.3);
+  border-radius: 6px;
+}
+
+/* Top Triangular Flap (3D Flip Open) */
+.env-flap-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.envelope-scene.state-rising .env-flap-wrap {
+  z-index: 1;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.32, 0.04, 0.24, 1);
+}
+
+.envelope-scene.state-flap-open .env-flap,
+.envelope-scene.state-rising .env-flap,
+.envelope-scene.state-reveal .env-flap {
+  transform: rotateX(-178deg);
+}
+
+.env-flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.env-flap-outer {
+  background: linear-gradient(180deg, #1E4539 0%, #132C24 85%, #0F231D 100%);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+.env-flap-inner {
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, #27584A 0%, #193B31 100%);
+}
+
+/* Sculpted 3D Wax Seal Button (Splits into 2 jagged halves on tap!) */
+.wax-seal-btn {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 82px;
+  height: 82px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+  padding: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wax-seal-btn:hover .seal-rim {
+  filter: brightness(1.08);
+}
+
+.wax-seal-btn:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.seal-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 131, 72, 0.42) 0%, transparent 70%);
+  animation: sealPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.1); opacity: 0.95; }
+}
+
+.seal-half {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.52s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.48s ease;
+}
+
+/* Organic jagged crack down the middle of the wax seal */
+.seal-left {
+  clip-path: polygon(0 0, 53% 0, 47% 24%, 55% 48%, 45% 74%, 51% 100%, 0 100%);
+}
+
+.seal-right {
+  clip-path: polygon(53% 0, 100% 0, 100% 100%, 51% 100%, 45% 74%, 55% 48%, 47% 24%);
+}
+
+.seal-rim {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50% 47% 52% 48% / 48% 52% 47% 51%;
+  background:
+    radial-gradient(circle at 32% 28%, #F6B98E 0%, #E58348 32%, #B85823 70%, #7C3712 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 232, 210, 0.5),
+    inset 0 -4px 8px rgba(68, 24, 5, 0.65),
+    0 10px 22px rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+}
+
+.seal-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 194, 0.45);
+  box-shadow: inset 0 2px 5px rgba(72, 25, 6, 0.55), 0 1px 2px rgba(255, 224, 194, 0.3);
+  display: grid;
+  place-items: center;
+}
+
+.seal-monogram {
+  font-family: var(--font-en-serif);
+  font-size: 31px;
+  font-weight: 600;
+  color: #FCE2CA;
+  text-shadow: 0 1px 2px rgba(74, 24, 4, 0.8), 0 -1px 0 rgba(255, 235, 215, 0.35);
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.seal-crack-line {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%) scaleY(0);
+  background: linear-gradient(180deg, transparent, #FFF1DF, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cracking & Splitting Animation */
+.envelope-scene.state-cracking .seal-glow,
+.envelope-scene.state-flap-open .seal-glow,
+.envelope-scene.state-rising .seal-glow {
+  opacity: 0;
+  animation: none;
+}
+
+.envelope-scene.state-cracking .seal-crack-line {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1);
+  transition: transform 0.16s ease-out, opacity 0.25s ease;
+}
+
+.envelope-scene.state-cracking .seal-left,
+.envelope-scene.state-flap-open .seal-left,
+.envelope-scene.state-rising .seal-left {
+  transform: translate(-26px, 14px) rotate(-26deg) scale(0.9);
+  opacity: 0;
+}
+
+.envelope-scene.state-cracking .seal-right,
+.envelope-scene.state-flap-open .seal-right,
+.envelope-scene.state-rising .seal-right {
+  transform: translate(26px, 18px) rotate(28deg) scale(0.9);
+  opacity: 0;
+}
+
+/* Shimmer particles on seal break */
+.seal-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.seal-particles i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F4BA8F;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.envelope-scene.state-cracking .seal-particles i {
+  animation: particleBurst 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.seal-particles i:nth-child(1) { --tx: -52px; --ty: -34px; }
+.seal-particles i:nth-child(2) { --tx: 48px;  --ty: -38px; }
+.seal-particles i:nth-child(3) { --tx: -60px; --ty: 12px;  }
+.seal-particles i:nth-child(4) { --tx: 58px;  --ty: 16px;  }
+.seal-particles i:nth-child(5) { --tx: -30px; --ty: 48px;  }
+.seal-particles i:nth-child(6) { --tx: 32px;  --ty: 44px;  }
+.seal-particles i:nth-child(7) { --tx: -12px; --ty: -54px; }
+.seal-particles i:nth-child(8) { --tx: 16px;  --ty: 54px;  }
+
+@keyframes particleBurst {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.1); }
+}
+
+.env-hint {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(246, 249, 248, 0.72);
+  animation: hintFade 2.4s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@keyframes hintFade {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 0.96; }
+}
+
+/* Light Theme Styling for Envelope */
+body.theme-light .seal-overlay {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 42%, rgba(255, 255, 255, 0.85), transparent 72%),
+    #EBF4F1;
+}
+
+body.theme-light .env-kicker {
+  color: #1C4E43;
+}
+
+body.theme-light .env-hint {
+  color: #435550;
+}
+
+body.theme-light .env-back {
+  background: linear-gradient(160deg, #E3EFEA 0%, #D4E5DF 100%);
+  border-color: rgba(28, 78, 67, 0.25);
+}
+
+body.theme-light .env-fold-left {
+  background: linear-gradient(125deg, #F8FAF9 0%, #E7F1ED 100%);
+}
+
+body.theme-light .env-fold-right {
+  background: linear-gradient(235deg, #F5F9F7 0%, #E3EEE9 100%);
+}
+
+body.theme-light .env-fold-bottom {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAF3EF 100%);
+  filter: drop-shadow(0 -4px 10px rgba(28, 78, 67, 0.14));
+}
+
+body.theme-light .env-flap-outer {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDF5F2 100%);
+  filter: drop-shadow(0 6px 14px rgba(28, 78, 67, 0.18));
+}
+
+body.theme-light .env-flap-inner {
+  background: linear-gradient(180deg, #DCECE6 0%, #CBE1D9 100%);
+}
+
+body.theme-light .env-flyer {
+  background: #FFFFFF;
+  border-color: rgba(28, 78, 67, 0.3);
+}
+
+body.theme-light .env-flyer-title {
+  color: #1C4E43;
+}
+
+body.theme-light .env-flyer-ka {
+  color: #CC6F36;
+}
+
+body.theme-light .env-flyer-motto {
+  color: #435550;
+}
+
+/* ==========================================================================
    Print / Save as PDF (Exact A4 Portrait 14 Pages)
    ========================================================================== */
 @media print {
@@ -1808,7 +2306,7 @@ body.theme-light .gold-cta:hover {
     print-color-adjust: exact !important;
   }
 
-  .topbar, .bottombar, .side-arrow, .toc-drawer, .toc-backdrop, .backcover-actions {
+  .topbar, .bottombar, .side-arrow, .toc-drawer, .toc-backdrop, .backcover-actions, .seal-overlay {
     display: none !important;
   }
 
