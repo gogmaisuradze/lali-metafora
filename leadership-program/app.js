@@ -288,29 +288,40 @@
     }
   }
 
-  let twTypingAudio = null;
   let pageVoiceAudio = null;
+  const clickFiles = [
+    'assets/click_var2_soft.mp3',
+    'assets/click_var1_crisp.mp3',
+    'assets/click_var3_deep.mp3',
+    'assets/click_var4_snap.mp3'
+  ];
+  const clickBuffers = [];
+  let clicksPreloaded = false;
+  let lastClickMs = 0;
+  let clickIdx = 0;
+
+  function preloadClickBuffers() {
+    if (clicksPreloaded) return;
+    clicksPreloaded = true;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    clickFiles.forEach((url, i) => {
+      fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then((buf) => ctx.decodeAudioData(buf))
+        .then((decoded) => {
+          clickBuffers[i] = decoded;
+        })
+        .catch(() => {});
+    });
+  }
 
   function startTwTypingAudio() {
-    if (!soundEnabled || isSealed) return;
-    try {
-      if (!twTypingAudio) {
-        twTypingAudio = new Audio('assets/typewriter.mp3');
-        twTypingAudio.loop = true;
-      }
-      twTypingAudio.volume = 0.065; // Quiet, gentle Metaphora typewriter texture
-      twTypingAudio.currentTime = 0;
-      const p = twTypingAudio.play();
-      if (p !== undefined) p.catch(() => {});
-    } catch (_) {}
+    preloadClickBuffers();
   }
 
   function stopTwTypingAudio() {
-    if (!twTypingAudio) return;
-    try {
-      twTypingAudio.pause();
-      twTypingAudio.currentTime = 0;
-    } catch (_) {}
+    // Individual key-clicks naturally end in <40ms with zero loop cutoff
   }
 
   function stopPageNarration() {
@@ -338,7 +349,37 @@
   }
 
   function playTypeClick() {
-    // Replaced by real Metaphora typewriter.mp3 synced to typing lifecycle
+    if (!soundEnabled || isSealed) return;
+    const now = performance.now();
+    // Calm, unhurried, pleasant tkac-tkuc rhythm (~105–135ms spacing)
+    if (now - lastClickMs < 110 + (clickIdx % 3) * 12) return;
+    lastClickMs = now;
+
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx || ctx.state !== 'running') return;
+      const available = clickBuffers.filter(Boolean);
+      if (!available.length) return;
+
+      const buf = available[clickIdx % available.length];
+      clickIdx++;
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = 0.94 + Math.random() * 0.1;
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 3400; // Warm, pleasant woody tone
+
+      const gain = ctx.createGain();
+      gain.gain.value = 0.085; // Gentle, never overpowers narration
+
+      src.connect(lp);
+      lp.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(0);
+    } catch (_) {}
   }
 
   /* ========================================================================
@@ -943,6 +984,7 @@
   function triggerSealOpen() {
     if (!isSealed || sealOpening || !envelopeScene || !sealOverlay) return;
     sealOpening = true;
+    preloadClickBuffers();
     playWaxCrackSound();
 
     // 1. Crack & break the wax seal
