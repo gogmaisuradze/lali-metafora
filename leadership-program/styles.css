@@ -4,18 +4,19 @@
    ========================================================================== */
 
 :root {
-  --bg-stage: #050B14;
-  --navy-deep: #08111E;
-  --navy: #0B1626;
-  --navy-elevated: #112036;
-  --cream: #F3EEE4;
-  --cream-soft: #DDD5C7;
-  --muted: #98A3B3;
-  --gold: #C9A65E;
-  --gold-light: #E4C98B;
-  --gold-dark: #8C6E34;
-  --gold-line: rgba(201, 166, 94, 0.28);
-  --gold-subtle: rgba(201, 166, 94, 0.12);
+  /* MentalMedi Executive Sage & Warm Terracotta Palette */
+  --bg-stage: #07120E;
+  --navy-deep: #091713;
+  --navy: #0D1D18;               /* MentalMedi --bg-dark */
+  --navy-elevated: #14322B;      /* Harmonized with MentalMedi --primary #1C4E43 */
+  --cream: #F6F9F8;              /* Crisp Alabaster Sage */
+  --cream-soft: #D3DFDB;
+  --muted: #8FA69F;
+  --gold: #E58348;               /* MentalMedi --accent Warm Terracotta */
+  --gold-light: #F0A373;
+  --gold-dark: #CC6F36;          /* MentalMedi --accent-hover */
+  --gold-line: rgba(229, 131, 72, 0.32);
+  --gold-subtle: rgba(44, 110, 97, 0.34);
 
   --font-en-serif: 'Cormorant Garamond', Georgia, serif;
   --font-ka-serif: 'Noto Serif Georgian', Georgia, serif;
@@ -45,8 +46,8 @@ html, body {
 
 body {
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(22, 42, 72, 0.45), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201, 166, 94, 0.06), transparent 70%);
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(28, 78, 67, 0.42), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(229, 131, 72, 0.08), transparent 70%);
   background-attachment: fixed;
 }
 
@@ -64,10 +65,10 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  background: rgba(5, 11, 20, 0.82);
+  background: rgba(7, 18, 14, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(201, 166, 94, 0.14);
+  border-bottom: 1px solid rgba(44, 110, 97, 0.3);
 }
 
 .topbar-brand {
@@ -100,7 +101,7 @@ body {
 }
 
 .brand-sep {
-  color: rgba(201, 166, 94, 0.35);
+  color: rgba(229, 131, 72, 0.35);
   font-size: 12px;
 }
 
@@ -125,8 +126,8 @@ body {
   height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 166, 94, 0.24);
-  background: rgba(11, 22, 38, 0.7);
+  border: 1px solid rgba(229, 131, 72, 0.24);
+  background: rgba(13, 29, 24, 0.7);
   color: var(--cream-soft);
   font-family: var(--font-ka-sans);
   font-size: 12px;
@@ -138,12 +139,12 @@ body {
 .chrome-btn:hover {
   border-color: var(--gold);
   color: var(--gold-light);
-  background: rgba(201, 166, 94, 0.1);
+  background: rgba(229, 131, 72, 0.1);
 }
 
 .chrome-btn.active {
   border-color: var(--gold);
-  background: rgba(201, 166, 94, 0.16);
+  background: rgba(229, 131, 72, 0.16);
   color: var(--gold-light);
 }
 
@@ -159,8 +160,8 @@ body {
   display: inline-flex;
   padding: 2px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 166, 94, 0.22);
-  background: rgba(11, 22, 38, 0.8);
+  border: 1px solid rgba(229, 131, 72, 0.22);
+  background: rgba(13, 29, 24, 0.8);
 }
 
 .mode-switch button {
@@ -177,7 +178,7 @@ body {
 }
 
 .mode-switch button.active {
-  background: rgba(201, 166, 94, 0.2);
+  background: rgba(229, 131, 72, 0.2);
   color: var(--gold-light);
 }
 
@@ -191,7 +192,7 @@ body {
 .toc-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(3, 7, 14, 0.72);
+  background: rgba(5, 13, 10, 0.72);
   backdrop-filter: blur(6px);
   z-index: 190;
   opacity: 0;
@@ -210,7 +211,7 @@ body {
   right: 0;
   bottom: 0;
   width: min(360px, 88vw);
-  background: #091322;
+  background: #0B1A15;
   border-left: 1px solid var(--gold-line);
   z-index: 200;
   transform: translateX(100%);
@@ -281,11 +282,11 @@ body {
 }
 
 .toc-item button:hover {
-  background: rgba(201, 166, 94, 0.08);
+  background: rgba(229, 131, 72, 0.08);
 }
 
 .toc-item.active button {
-  background: rgba(201, 166, 94, 0.14);
+  background: rgba(229, 131, 72, 0.14);
 }
 
 .toc-num {
@@ -392,7 +393,7 @@ body.mode-booklet.layout-spread .page.is-left {
 body.mode-booklet.layout-spread .page.is-right {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
-  border-left: 1px solid rgba(201, 166, 94, 0.16);
+  border-left: 1px solid rgba(229, 131, 72, 0.16);
   box-shadow: inset 18px 0 28px -18px rgba(0, 0, 0, 0.75), 0 28px 70px rgba(0, 0, 0, 0.6);
 }
 
@@ -430,8 +431,8 @@ body.mode-scroll .bottombar {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(201, 166, 94, 0.26);
-  background: rgba(8, 17, 30, 0.78);
+  border: 1px solid rgba(229, 131, 72, 0.26);
+  background: rgba(10, 23, 19, 0.78);
   backdrop-filter: blur(10px);
   color: var(--gold-light);
   cursor: pointer;
@@ -443,7 +444,7 @@ body.mode-scroll .bottombar {
 
 .side-arrow:hover:not(:disabled) {
   border-color: var(--gold);
-  background: rgba(201, 166, 94, 0.16);
+  background: rgba(229, 131, 72, 0.16);
   transform: translateY(-50%) scale(1.06);
 }
 
@@ -478,18 +479,18 @@ body.mode-scroll .bottombar {
   justify-content: center;
   gap: 18px;
   padding: 0 20px;
-  background: rgba(5, 11, 20, 0.86);
+  background: rgba(7, 18, 14, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(201, 166, 94, 0.14);
+  border-top: 1px solid rgba(229, 131, 72, 0.14);
 }
 
 .nav-pill {
   height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 166, 94, 0.24);
-  background: rgba(11, 22, 38, 0.75);
+  border: 1px solid rgba(229, 131, 72, 0.24);
+  background: rgba(13, 29, 24, 0.75);
   color: var(--cream-soft);
   font-family: var(--font-ka-sans);
   font-size: 12px;
@@ -528,7 +529,7 @@ body.mode-scroll .bottombar {
 .progress-track {
   flex: 1;
   height: 2px;
-  background: rgba(201, 166, 94, 0.2);
+  background: rgba(229, 131, 72, 0.2);
   border-radius: 2px;
   overflow: hidden;
   min-width: 90px;
@@ -547,7 +548,7 @@ body.mode-scroll .bottombar {
 .page {
   position: relative;
   background: var(--navy);
-  border: 1px solid rgba(201, 166, 94, 0.18);
+  border: 1px solid rgba(229, 131, 72, 0.18);
   border-radius: 4px;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
   overflow: hidden;
@@ -649,7 +650,7 @@ body.mode-scroll .bottombar {
 
 .gold-rule-left {
   height: 1px;
-  background: linear-gradient(90deg, var(--gold), rgba(201, 166, 94, 0.08));
+  background: linear-gradient(90deg, var(--gold), rgba(229, 131, 72, 0.08));
   border: none;
 }
 
@@ -688,7 +689,7 @@ body.mode-scroll .bottombar {
   flex-shrink: 0;
   margin: 0 8.5% 4.5%;
   padding-top: 10px;
-  border-top: 1px solid rgba(201, 166, 94, 0.2);
+  border-top: 1px solid rgba(229, 131, 72, 0.2);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -714,7 +715,7 @@ body.mode-scroll .bottombar {
    Page 01 — Cover
    ========================================================================== */
 .page-cover {
-  background: #060D17;
+  background: #081410;
 }
 
 .page-bg-img {
@@ -737,10 +738,10 @@ body.mode-scroll .bottombar {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(6, 13, 23, 0.72) 0%,
-    rgba(6, 13, 23, 0.35) 38%,
-    rgba(6, 13, 23, 0.45) 70%,
-    rgba(6, 13, 23, 0.88) 100%
+    rgba(8, 20, 16, 0.72) 0%,
+    rgba(8, 20, 16, 0.35) 38%,
+    rgba(8, 20, 16, 0.45) 70%,
+    rgba(8, 20, 16, 0.88) 100%
   );
 }
 
@@ -778,7 +779,7 @@ body.mode-scroll .bottombar {
   height: 8px;
   background: var(--gold);
   transform: rotate(45deg);
-  box-shadow: 0 0 18px rgba(201, 166, 94, 0.55);
+  box-shadow: 0 0 18px rgba(229, 131, 72, 0.55);
 }
 
 .cover-title-en {
@@ -871,7 +872,7 @@ body.mode-scroll .bottombar {
   width: 44%;
   flex-shrink: 0;
   overflow: hidden;
-  background: #060C14;
+  background: #081410;
 }
 
 .split-media img {
@@ -885,7 +886,7 @@ body.mode-scroll .bottombar {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 70%, rgba(11, 22, 38, 0.72) 100%);
+  background: linear-gradient(90deg, transparent 70%, rgba(13, 29, 24, 0.72) 100%);
 }
 
 .split-body {
@@ -924,7 +925,7 @@ body.mode-scroll .bottombar {
 
 .split-footer {
   padding-top: 12px;
-  border-top: 1px solid rgba(201, 166, 94, 0.18);
+  border-top: 1px solid rgba(229, 131, 72, 0.18);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -952,7 +953,7 @@ body.mode-scroll .bottombar {
 .highlight-callout {
   margin-top: auto;
   padding: 15px 18px;
-  background: rgba(201, 166, 94, 0.06);
+  background: rgba(229, 131, 72, 0.06);
   border-left: 2px solid var(--gold);
   border-radius: 0 4px 4px 0;
   font-size: 12.2px;
@@ -1066,7 +1067,7 @@ body.mode-scroll .bottombar {
    Page 08 — Methodology Split Right (Zero Clipping!)
    ========================================================================== */
 .page-split-right .split-media::after {
-  background: linear-gradient(270deg, transparent 70%, rgba(11, 22, 38, 0.72) 100%);
+  background: linear-gradient(270deg, transparent 70%, rgba(13, 29, 24, 0.72) 100%);
 }
 
 .page-split-right .split-body {
@@ -1119,8 +1120,8 @@ body.mode-scroll .bottombar {
 }
 
 .comp-card {
-  background: rgba(18, 34, 56, 0.72);
-  border: 1px solid rgba(201, 166, 94, 0.16);
+  background: rgba(28, 78, 67, 0.24);
+  border: 1px solid rgba(44, 110, 97, 0.36);
   border-top: 2px solid var(--gold);
   padding: 20px 18px 22px;
   display: flex;
@@ -1158,9 +1159,9 @@ body.mode-scroll .bottombar {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(8, 17, 30, 0.55) 0%,
-    rgba(8, 17, 30, 0.72) 55%,
-    rgba(8, 17, 30, 0.92) 100%
+    rgba(10, 23, 19, 0.55) 0%,
+    rgba(10, 23, 19, 0.72) 55%,
+    rgba(10, 23, 19, 0.92) 100%
   );
 }
 
@@ -1192,7 +1193,7 @@ body.mode-scroll .bottombar {
 .author-portrait {
   position: relative;
   aspect-ratio: 3 / 4;
-  background: linear-gradient(160deg, #102138, #081220);
+  background: linear-gradient(160deg, #16352C, #0A1814);
   border: 1px solid var(--gold-line);
   overflow: hidden;
   display: flex;
@@ -1287,7 +1288,7 @@ body.mode-scroll .bottombar {
   grid-template-columns: 36% 1fr;
   gap: 14px;
   padding: 13px 0;
-  border-bottom: 1px solid rgba(201, 166, 94, 0.16);
+  border-bottom: 1px solid rgba(229, 131, 72, 0.16);
   align-items: baseline;
 }
 
@@ -1360,9 +1361,9 @@ body.mode-scroll .bottombar {
 .page-reflection .ambient-scrim {
   background: linear-gradient(
     180deg,
-    rgba(8, 17, 30, 0.85) 0%,
-    rgba(8, 17, 30, 0.45) 48%,
-    rgba(8, 17, 30, 0.88) 100%
+    rgba(10, 23, 19, 0.85) 0%,
+    rgba(10, 23, 19, 0.45) 48%,
+    rgba(10, 23, 19, 0.88) 100%
   );
 }
 
@@ -1462,7 +1463,7 @@ body.mode-scroll .bottombar {
   padding: 10px 20px;
   border-radius: 999px;
   border: 1px solid var(--gold);
-  background: rgba(201, 166, 94, 0.12);
+  background: rgba(229, 131, 72, 0.12);
   color: var(--gold-light);
   font-family: var(--font-ka-sans);
   font-size: 12px;
@@ -1584,160 +1585,174 @@ body.mode-scroll .bottombar {
 }
 
 /* ==========================================================================
-   Warm Ivory Light Theme (body.theme-light)
+   MentalMedi Crisp Sage & Terracotta Light Theme (body.theme-light)
    ========================================================================== */
 body.theme-light {
-  --bg-stage: #EAE3D5;
-  --navy-deep: #F4EFE5;
-  --navy: #FAF6EE;
-  --navy-elevated: #F2EBE0;
-  --cream: #0D1B2E;
-  --cream-soft: #2E3D52;
-  --muted: #667385;
-  --gold: #9E782C;
-  --gold-light: #8A651E;
-  --gold-dark: #745316;
-  --gold-line: rgba(158, 120, 44, 0.34);
-  --gold-subtle: rgba(158, 120, 44, 0.16);
+  --bg-stage: #EBF4F1;          /* MentalMedi --primary-light */
+  --navy-deep: #F1F5F3;         /* MentalMedi --bg-subtle */
+  --navy: #F8FAF9;              /* MentalMedi --bg-page */
+  --navy-elevated: #FFFFFF;     /* MentalMedi --bg-card */
+  --cream: #192723;             /* MentalMedi --text-main */
+  --cream-soft: #435550;        /* MentalMedi --text-secondary */
+  --muted: #72857F;             /* MentalMedi --text-muted */
+  --gold: #1C4E43;              /* MentalMedi --primary Deep Sage */
+  --gold-light: #CC6F36;        /* MentalMedi --accent-hover Warm Terracotta */
+  --gold-dark: #143B33;         /* MentalMedi --primary-hover */
+  --gold-line: rgba(28, 78, 67, 0.24);
+  --gold-subtle: #E2EAE7;       /* MentalMedi --border-color */
 
   background: var(--bg-stage);
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 252, 245, 0.75), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(158, 120, 44, 0.08), transparent 70%);
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.8), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(229, 131, 72, 0.08), transparent 70%);
 }
 
 body.theme-light .topbar,
 body.theme-light .bottombar {
-  background: rgba(250, 246, 238, 0.88);
-  border-color: rgba(158, 120, 44, 0.22);
+  background: rgba(248, 250, 249, 0.9);
+  border-color: #E2EAE7;
 }
 
 body.theme-light .chrome-btn,
 body.theme-light .nav-pill,
 body.theme-light .mode-switch {
-  background: rgba(244, 238, 226, 0.9);
-  border-color: rgba(158, 120, 44, 0.3);
-  color: #1D2C42;
+  background: #FFFFFF;
+  border-color: #D5E2DD;
+  color: #192723;
 }
 
 body.theme-light .mode-switch button {
-  color: #5D6A7D;
+  color: #52635E;
 }
 
 body.theme-light .mode-switch button.active,
 body.theme-light .chrome-btn.active {
-  background: rgba(158, 120, 44, 0.16);
-  color: #7A5817;
-  border-color: #9E782C;
+  background: #EBF4F1;
+  color: #1C4E43;
+  border-color: #2C6E61;
 }
 
 body.theme-light .side-arrow {
-  background: rgba(250, 246, 238, 0.88);
-  border-color: rgba(158, 120, 44, 0.32);
-  color: #8A651E;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #D5E2DD;
+  color: #1C4E43;
 }
 
 body.theme-light .toc-drawer {
-  background: #FAF6EE;
-  border-left-color: rgba(158, 120, 44, 0.32);
+  background: #F8FAF9;
+  border-left-color: #E2EAE7;
 }
 
 body.theme-light .toc-backdrop {
-  background: rgba(13, 27, 46, 0.38);
+  background: rgba(13, 29, 24, 0.38);
 }
 
 body.theme-light .page {
-  box-shadow: 0 22px 58px rgba(13, 27, 46, 0.14);
-  border-color: rgba(158, 120, 44, 0.28);
+  background: #FFFFFF;
+  box-shadow: 0 16px 40px rgba(28, 78, 67, 0.12);
+  border-color: #E2EAE7;
 }
 
 body.theme-light .page::before {
-  opacity: 0.025;
-  background-image: radial-gradient(rgba(13, 27, 46, 0.45) 0.5px, transparent 0.5px);
+  opacity: 0.02;
+  background-image: radial-gradient(rgba(28, 78, 67, 0.35) 0.5px, transparent 0.5px);
+}
+
+body.theme-light .diamond-list li::before,
+body.theme-light .brand-diamond,
+body.theme-light .cover-diamond {
+  background: #E58348;
 }
 
 body.theme-light .comp-card {
-  background: rgba(242, 235, 224, 0.82);
-  border-color: rgba(158, 120, 44, 0.22);
-  border-top-color: #9E782C;
+  background: #F8FAF9;
+  border-color: #E2EAE7;
+  border-top-color: #E58348;
 }
 
 body.theme-light .author-portrait {
-  background: linear-gradient(160deg, #F3ECE0, #E6DCCA);
+  background: linear-gradient(160deg, #EBF4F1, #DCEAE5);
+  border-color: #C7DCD5;
 }
 
 body.theme-light .highlight-callout {
-  background: rgba(158, 120, 44, 0.08);
+  background: #FDF3EC;
+  border-left-color: #E58348;
+}
+
+body.theme-light .pull-quote {
+  border-left-color: #E58348;
 }
 
 body.theme-light .split-media::after {
-  background: linear-gradient(90deg, transparent 70%, rgba(250, 246, 238, 0.82) 100%);
+  background: linear-gradient(90deg, transparent 70%, rgba(255, 255, 255, 0.85) 100%);
 }
 
 body.theme-light .page-split-right .split-media::after {
-  background: linear-gradient(270deg, transparent 70%, rgba(250, 246, 238, 0.82) 100%);
+  background: linear-gradient(270deg, transparent 70%, rgba(255, 255, 255, 0.85) 100%);
 }
 
-/* Keep Cover Page 01 iconic & refined in light mode with warm ivory mat & crisp contrast */
+/* Cover Page 01 in MentalMedi Light Theme */
 body.theme-light .page-cover {
-  background: #FAF6EE;
-  color: #0D1B2E;
+  background: #F8FAF9;
+  color: #192723;
 }
 
 body.theme-light .page-cover .page-bg-img {
-  opacity: 0.24;
-  filter: saturate(0.65) brightness(1.18) contrast(0.92);
+  opacity: 0.18;
+  filter: saturate(0.55) brightness(1.22) contrast(0.9);
 }
 
 body.theme-light .page-cover .cover-scrim {
   background: linear-gradient(
     180deg,
-    rgba(250, 246, 238, 0.88) 0%,
-    rgba(250, 246, 238, 0.62) 45%,
-    rgba(250, 246, 238, 0.86) 100%
+    rgba(235, 244, 241, 0.88) 0%,
+    rgba(248, 250, 249, 0.68) 45%,
+    rgba(235, 244, 241, 0.9) 100%
   );
 }
 
 body.theme-light .page-cover .cover-title-en {
-  color: #0D1B2E;
+  color: #1C4E43;
 }
 
 body.theme-light .page-cover .cover-title-ka {
-  color: #8A651E;
+  color: #CC6F36;
 }
 
 body.theme-light .page-cover .cover-subtitle,
 body.theme-light .page-cover .cover-motto {
-  color: #26364D;
+  color: #364943;
 }
 
-/* Luminous soft veil on ambient photo pages (10 & 13) in light mode */
+/* Luminous soft sage veil on ambient photo pages (10 & 14) in light mode */
 body.theme-light .page-ambient .page-bg-img {
-  opacity: 0.2;
-  filter: brightness(1.25) saturate(0.7);
+  opacity: 0.16;
+  filter: brightness(1.25) saturate(0.6);
 }
 
 body.theme-light .page-ambient .ambient-scrim {
   background: linear-gradient(
     180deg,
-    rgba(250, 246, 238, 0.88) 0%,
-    rgba(250, 246, 238, 0.72) 50%,
-    rgba(250, 246, 238, 0.92) 100%
+    rgba(248, 250, 249, 0.9) 0%,
+    rgba(235, 244, 241, 0.74) 50%,
+    rgba(248, 250, 249, 0.94) 100%
   );
 }
 
 body.theme-light .reflection-closing {
-  color: #243347;
+  color: #2B3D37;
 }
 
 body.theme-light .gold-cta {
-  color: #7A5817;
-  background: rgba(158, 120, 44, 0.1);
+  color: #1C4E43;
+  border-color: #1C4E43;
+  background: #EBF4F1;
 }
 
 body.theme-light .gold-cta:hover {
-  background: #9E782C;
-  color: #FAF6EE;
+  background: #1C4E43;
+  color: #FFFFFF;
 }
 
 /* ==========================================================================

@@ -131,11 +131,10 @@
 
     'p11.eyebrow': 'Program Authors',
     'p11.name_sub': 'Program Co-Author &amp; Lead Facilitator',
-    'p11.roles': 'Master of Business Administration (MBA) · Internationally Accredited Psychotherapist · Corporate Trainer &amp; Motivational Speaker',
-    'p11.b1': 'President of the Positive Psychotherapy Association of Georgia.<br />Founder of the International Development Center (IDC).',
-    'p11.b2': 'Co-founder of Metaphora, a multifunctional space for organizational and personal development.',
-    'p11.b3': 'Lecturer at the University of Georgia (“The Psychology of Achieving Success”).',
-    'p11.b4': 'Author of certificate programs in conscious leadership, unconscious management, and organizational psychology.',
+    'p11.roles': 'Master of Business Administration (MBA), Internationally Certified Psychotherapist, Corporate Trainer, and Motivational Speaker.',
+    'p11.b1': 'President of the Positive Psychotherapy Association of Georgia, Founder of the International Development Center (IDC), and Co-founder of Metaphora, a space for personal and organizational development.',
+    'p11.b2': 'Lecturer at the University of Georgia; author and lead instructor of the course “The Psychology of Achieving Success.”',
+    'p11.b3': 'Author of certificate programs in conscious leadership, unconscious management, and organizational psychology.',
 
     'p11b.eyebrow': 'Program Authors',
     'p11b.name_sub': 'Program Co-Author &amp; Lead Facilitator',
