@@ -1,5 +1,5 @@
 /* ==========================================================================
-   METAPHORA — Virtual Booklet Controller
+   METAPHORA — Virtual Booklet Controller (KA / EN + Light/Dark + Typewriter)
    ========================================================================== */
 (() => {
   const pages = Array.from(document.querySelectorAll('.page'));
@@ -8,6 +8,7 @@
   const tocListEl = document.getElementById('tocList');
   const tocDrawer = document.getElementById('tocDrawer');
   const tocBackdrop = document.getElementById('tocBackdrop');
+  const tocTitle = document.getElementById('tocTitle');
   const pageCounter = document.getElementById('pageCounter');
   const progressFill = document.getElementById('progressFill');
 
@@ -17,13 +18,16 @@
   const sideNextBtn = document.getElementById('sideNextBtn');
   const modeBookletBtn = document.getElementById('modeBookletBtn');
   const modeScrollBtn = document.getElementById('modeScrollBtn');
+  const langKaBtn = document.getElementById('langKaBtn');
+  const langEnBtn = document.getElementById('langEnBtn');
   const spreadToggleBtn = document.getElementById('spreadToggleBtn');
+  const spreadToggleLabel = document.getElementById('spreadToggleLabel');
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   const themeIconSun = document.getElementById('themeIconSun');
   const themeIconMoon = document.getElementById('themeIconMoon');
   const themeToggleLabel = document.getElementById('themeToggleLabel');
-  const printBtn = document.getElementById('printBtn');
   const tocOpenBtn = document.getElementById('tocOpenBtn');
+  const tocOpenLabel = document.getElementById('tocOpenLabel');
   const tocCloseBtn = document.getElementById('tocCloseBtn');
   const brandHomeBtn = document.getElementById('brandHomeBtn');
   const restartBtn = document.getElementById('restartBtn');
@@ -32,30 +36,194 @@
   let mode = 'booklet'; // 'booklet' | 'scroll'
   let spreadMode = false;
   let isLightTheme = false;
+  let currentLang = 'ka'; // 'ka' | 'en'
+
+  /* ========================================================================
+     Full Executive English Translation Dictionary (All 14 Pages)
+     ======================================================================== */
+  const EN_TEXT = {
+    'p1.sub_title': 'Executive Edition · Tbilisi',
+    'p1.subtitle': 'From Self-Discovery to the Development<br />of People and Organizations',
+
+    'p2.eyebrow': 'Program Concept',
+    'p2.title': 'Leadership<br />Begins Within.',
+    'p2.lead': 'Leadership is far more than a title, a status, or the authority to make decisions.',
+    'p2.b1': 'Behind every leader stands a human being — shaped by personal experience, values, beliefs, emotions, patterns of thought, and often unconscious behavioral mechanisms.',
+    'p2.b2': 'It is this inner world that determines how a leader makes decisions, connects with people, responds to crisis, and shapes the environment for those around them.',
+    'p2.b3': '<strong>THE HUMAN SIDE OF LEADERSHIP</strong> is an intensive development program for those who wish to begin the next stage of their leadership through deeper self-understanding.',
+    'p2.b4': 'This is not merely a course in managerial skills. It is an intellectual, psychological, and personal development journey that empowers individuals to think more deeply, know themselves more clearly, broaden their perspective, and exercise their influence consciously.',
+
+    'p3.eyebrow': 'Core Philosophy',
+    'p3.sub': 'Beyond Title and Status',
+    'p3.b1': 'Who is the person behind the title and professional status? What drives their decisions? What governs their reactions? How does personal experience shape their relationships? Where lie their greatest strengths — and what remains unseen?',
+    'p3.quote': 'A leader cannot cultivate a thriving environment without first being ready to evolve from within.',
+    'p3.b2': 'Self-awareness is more than listing strengths and weaknesses. It is a conscious understanding of one’s own thinking, emotions, values, and behavioral patterns.',
+
+    'p4.eyebrow': 'Program Objective',
+    'p4.intro': 'The program empowers participants to step into a new dimension of personal and professional growth — becoming not only more effective executives, but more self-aware, intellectually agile, confident, emotionally mature, and inwardly resilient individuals.',
+    'p4.kicker': 'The program cultivates:',
+    'p4.l1': 'Critical, analytical, and strategic thinking;',
+    'p4.l2': 'Clear awareness of personal capacities and blind spots;',
+    'p4.l3': 'Emotional intelligence and inner resilience;',
+    'p4.l4': 'Deeper understanding of human behavior and motivation;',
+    'p4.l5': 'Grounded, deliberate decision-making in complex situations;',
+    'p4.l6': 'Conscious and responsible use of personal influence;',
+    'p4.l7': 'The ability to foster the growth of people and organizations.',
+
+    'p5.eyebrow': 'Target Audience',
+    'p5.intro': 'Designed for professionals who already carry leadership responsibility — or are preparing to step into a broader sphere of influence.',
+    'p5.l1': 'Company founders and business owners;',
+    'p5.l2': 'CEOs and managing directors;',
+    'p5.l3': 'Board members and senior advisors;',
+    'p5.l4': 'Senior and mid-level executives;',
+    'p5.l5': 'Department heads and team leaders;',
+    'p5.l6': 'HR directors and organizational development leaders;',
+    'p5.l7': 'Entrepreneurs and business development leaders.',
+    'p5.callout': 'Especially crafted for leaders who have already achieved professional success, yet recognize that the next stage of growth requires more than acquiring new technical knowledge.',
+
+    'p6.eyebrow': 'Core Pillars',
+    'p6.c1_t': 'Self-Awareness',
+    'p6.c1_d': 'Deepening self-knowledge and gaining clarity over personal traits, core values, motives, and behavioral patterns.',
+    'p6.c2_t': 'Intellectual Growth',
+    'p6.c2_d': 'Sharpening critical, analytical, and strategic thinking, cognitive agility, and the capacity to see multiple perspectives.',
+    'p6.c3_t': 'Emotional Intelligence',
+    'p6.c3_d': 'Recognizing and regulating emotions, strengthening inner stability, psychological flexibility, and composure under pressure.',
+    'p6.c4_t': 'Confidence &amp; Inner Strength',
+    'p6.c4_d': 'Cultivating grounded confidence, standing by one’s convictions, harnessing personal resources, and owning responsibility.',
+    'p6.c5_t': 'Human Relations &amp; Influence',
+    'p6.c5_d': 'Understanding human psychology, building authentic trust, navigating complex relationships, and communicating with impact.',
+    'p6.c6_t': 'Organizational Development',
+    'p6.c6_d': 'Developing high-trust teams, shaping healthy organizational culture, and creating spaces where people take ownership and initiative.',
+
+    'p7.eyebrow': 'Program Architecture',
+    'p7.p1_sub': 'The Leader Within',
+    'p7.p1_desc': 'The first module explores the leader’s inner landscape: self-awareness, personal patterns, emotions, cognition, decision-making, and inner resources.',
+    'p7.p1_meta': '6 Sessions',
+    'p7.p2_sub': 'The Leader with People &amp; Organization',
+    'p7.p2_desc': 'The second module focuses on human psychology, group dynamics, relationships, influence, organizational culture, and the responsibility of leadership.',
+    'p7.p2_meta': '6 Sessions',
+    'p7.banner': '12 Intensive Sessions &nbsp;·&nbsp; 36 Hours Total',
+
+    'p8.eyebrow': 'Methodology',
+    'p8.intro': 'This program goes far beyond lectures and theory. Its defining strength is experiential learning — participants examine themselves, observe their own behavior, test assumptions, engage in group dynamics, and practice new ways of leading.',
+    'p8.l1': 'Psychological and psychotherapeutic methods for self-discovery;',
+    'p8.l2': 'Art-therapeutic and creative techniques;',
+    'p8.l3': 'Elements of psychodrama;',
+    'p8.l4': 'Executive coaching instruments;',
+    'p8.l5': 'Metaphorical and narrative practices;',
+    'p8.l6': 'Group work and peer-level executive dialogue;',
+    'p8.l7': 'Real business cases and simulations;',
+    'p8.l8': 'Structured individual reflection.',
+    'p8.disclaimer': 'All applied methods serve personal and leadership development and do not constitute clinical psychotherapy.',
+
+    'p9.eyebrow': 'Signature Components',
+    'p9.c1': 'A clear understanding of your leadership style, core strengths, growth edges, and real impact on others.',
+    'p9.c2': 'Exploring real-world executive dilemmas and reframing challenges from multiple strategic and human angles.',
+    'p9.c3': 'Defining clear personal development priorities and an actionable roadmap for sustained growth.',
+    'p9.c4': 'Articulating your own leadership values, guiding principles, and long-term personal vision.',
+
+    'p10.eyebrow': 'Program Intensity',
+    'p10.lead': 'This program is not for those simply seeking another certificate.',
+    'p10.b1': '<strong>THE HUMAN SIDE OF LEADERSHIP</strong> calls for genuine commitment, time, focus, intellectual engagement, and honest work with oneself.',
+    'p10.b2': 'Participants will question established assumptions, analyze complex dilemmas, listen deeply to contrasting viewpoints, and translate insights directly into their professional environments.',
+    'p10.b3': 'The program is grounded in strict confidentiality, mutual respect, and the protection of personal boundaries.',
+    'p10.b4': 'No one receives pre-packaged answers here. Instead, participants learn to ask sharper questions, see broader possibilities, and make truly conscious decisions.',
+
+    'p11.eyebrow': 'Author &amp; Facilitator',
+    'p11.name_sub': 'Program Creator &amp; Lead Facilitator',
+    'p11.roles': 'Psychotherapist · Certified Professional Coach (ICF) · Lecturer · Trainer &amp; Motivational Speaker',
+    'p11.b1': 'President of the Positive Psychotherapy Association.<br />Director of IDC — Official Center of the Wiesbaden Academy of Psychotherapy.',
+    'p11.b2': 'Lali’s professional practice bridges psychology, psychotherapy, executive coaching, education, and practical human development methodologies.',
+    'p11.b3': 'Her core focus is uncovering inner human resources, fostering personal maturity, illuminating the psychology of relationships, and unlocking human potential.',
+    'p11.b4': 'Built upon this deep multidisciplinary experience, the program unites psychological depth, contemporary leadership insight, and real-world executive challenges.',
+
+    'p12.eyebrow': 'Program Information',
+    'p12.k1': 'Format',
+    'p12.k2': 'Duration',
+    'p12.v2': '12 Sessions',
+    'p12.k3': 'Total Hours',
+    'p12.v3': '36 Hours',
+    'p12.k4': 'Schedule',
+    'p12.v4': 'Once per week<span class="detail-sub">3 hours per session</span>',
+    'p12.k5': 'Location',
+    'p12.v5': 'Metaphora, Tbilisi',
+    'p12.k6': 'Investment',
+    'p12.v6': '2,500 GEL<span class="detail-sub">+ VAT</span>',
+    'p12.k7': 'Admission',
+    'p12.v7': 'Application &amp; Personal Interview',
+    'p12.lim_k': 'Limited Seats',
+    'p12.lim_d': 'The cohort is carefully curated through individual applications and a personal interview with the program author.',
+
+    'p13.b1': 'You may already know how to run a business, make strategic decisions, build plans, and deliver results.',
+    'p13.q': 'Yet how well do you truly know the person doing all of it?<br />How clearly do you understand what shapes your reactions, choices, relationships, and influence?',
+    'p13.b2': 'Leadership does not end when you master managing others. That is precisely where the deeper journey begins: developing yourself.',
+    'p13.b3': '<strong>THE HUMAN SIDE OF LEADERSHIP</strong> is an invitation for those who wish to enrich professional achievement with personal maturity, intellectual depth, and human clarity.',
+    'p13.closing': 'Because organizational growth begins with the growth of people.<br />And a leader’s growth begins within.',
+
+    'p14.tagline': 'A space for ideas, people, and new possibilities for growth.'
+  };
+
+  const UI_TEXT = {
+    ka: {
+      booklet: 'ბუკლეტი',
+      scroll: 'სქროლი',
+      light: 'ნათელი',
+      dark: 'მუქი',
+      spread: 'გაშლა',
+      contents: 'სარჩევი',
+      tocTitle: 'Contents · სარჩევი',
+      prev: '← წინა',
+      next: 'შემდეგი →',
+      restart: 'თავიდან დათვალიერება'
+    },
+    en: {
+      booklet: 'Booklet',
+      scroll: 'Scroll',
+      light: 'Light',
+      dark: 'Dark',
+      spread: 'Spread',
+      contents: 'Contents',
+      tocTitle: 'Contents',
+      prev: '← Prev',
+      next: 'Next →',
+      restart: 'Read Again'
+    }
+  };
+
+  // Cache original Georgian HTML for every translatable node
+  const i18nNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  const KA_TEXT = {};
+  i18nNodes.forEach((el) => {
+    KA_TEXT[el.dataset.i18n] = el.innerHTML;
+  });
 
   /* ========================================================================
      Theme Toggle (Dark Midnight Navy <-> Warm Ivory Cream)
      ======================================================================== */
-  function applyTheme(light) {
-    isLightTheme = !!light;
-    document.body.classList.toggle('theme-light', isLightTheme);
+  function updateThemeButtonText() {
+    const t = UI_TEXT[currentLang];
     if (themeIconSun && themeIconMoon && themeToggleLabel) {
       themeIconSun.style.display = isLightTheme ? 'none' : 'block';
       themeIconMoon.style.display = isLightTheme ? 'block' : 'none';
-      themeToggleLabel.textContent = isLightTheme ? 'მუქი' : 'ნათელი';
+      themeToggleLabel.textContent = isLightTheme ? t.dark : t.light;
     }
     if (themeToggleBtn) {
       themeToggleBtn.classList.toggle('active', isLightTheme);
     }
+  }
+
+  function applyTheme(light) {
+    isLightTheme = !!light;
+    document.body.classList.toggle('theme-light', isLightTheme);
+    updateThemeButtonText();
     try {
       localStorage.setItem('metaphora_theme', isLightTheme ? 'light' : 'dark');
     } catch (_) {}
   }
 
   try {
-    if (localStorage.getItem('metaphora_theme') === 'light') {
-      isLightTheme = true;
-    }
+    if (localStorage.getItem('metaphora_theme') === 'light') isLightTheme = true;
+    if (localStorage.getItem('metaphora_lang') === 'en') currentLang = 'en';
   } catch (_) {}
 
   /* ========================================================================
@@ -105,11 +273,13 @@
   let typingTimers = [];
   let isTyping = false;
 
-  // Cache original HTML once for every typable element
   const allTypables = Array.from(document.querySelectorAll(TYPE_SELECTOR));
-  allTypables.forEach((el) => {
-    el.dataset.origHtml = el.innerHTML;
-  });
+  function snapshotTypables() {
+    allTypables.forEach((el) => {
+      el.dataset.origHtml = el.innerHTML;
+    });
+  }
+  snapshotTypables();
 
   function clearTypingTimers() {
     typingTimers.forEach((id) => clearTimeout(id));
@@ -133,7 +303,6 @@
     pages.forEach(restorePageContent);
   }
 
-  // Split HTML into atomic tokens: full <tags>, HTML entities (&amp;), or single characters
   function tokenizeHtml(html) {
     const tokens = [];
     let i = 0;
@@ -154,7 +323,6 @@
           continue;
         }
       }
-      // Handle surrogate pairs / unicode properly
       const cp = html.codePointAt(i);
       const ch = String.fromCodePoint(cp);
       tokens.push({ type: 'char', val: ch });
@@ -188,7 +356,6 @@
       const tokens = tokenizeHtml(origHtml);
       const visibleLen = tokens.filter((t) => t.type === 'char').length;
 
-      // Headings type crisply (1 char/tick); longer body paragraphs type briskly (2-4 chars/tick)
       const isHeading = el.matches('h1, h2, .cover-title-ka, .split-title-ka, .eyebrow-label, .cover-kicker, .cover-motto, .reflection-motto, .backcover-brand');
       const stepDelay = isHeading ? 18 : 11;
       const charsPerTick = isHeading ? 1 : (visibleLen > 90 ? 4 : visibleLen > 40 ? 3 : 2);
@@ -207,7 +374,6 @@
           built += tok.val;
           if (tok.type === 'char') emitted++;
         }
-        // Flush any trailing tags immediately
         while (tPos < tokens.length && tokens[tPos].type === 'tag') {
           built += tokens[tPos++].val;
         }
@@ -227,7 +393,7 @@
       tick();
     }
 
-    const startId = setTimeout(typeNextElement, 90);
+    const startId = setTimeout(typeNextElement, 80);
     typingTimers.push(startId);
   }
 
@@ -245,15 +411,55 @@
     visiblePages.forEach((p) => typePageElements(p, sessionId));
   }
 
-  // Click/tap inside booklet while typing completes the current page instantly
   bookletEl.addEventListener('click', (e) => {
     if (e.target.closest('button, a')) return;
-    if (isTyping) {
-      finishAllTyping();
-    }
+    if (isTyping) finishAllTyping();
   });
 
   window.addEventListener('beforeprint', finishAllTyping);
+
+  /* ========================================================================
+     Language Switcher (KA / EN)
+     ======================================================================== */
+  function applyLanguage(lang, reanimate = true) {
+    finishAllTyping();
+    currentLang = lang === 'en' ? 'en' : 'ka';
+    document.documentElement.lang = currentLang;
+
+    // Update all content nodes
+    i18nNodes.forEach((el) => {
+      const key = el.dataset.i18n;
+      const html = currentLang === 'en'
+        ? (EN_TEXT[key] !== undefined ? EN_TEXT[key] : KA_TEXT[key])
+        : KA_TEXT[key];
+      el.innerHTML = html;
+    });
+
+    // Re-snapshot origHtml for typewriter
+    snapshotTypables();
+
+    // Update UI chrome labels
+    const t = UI_TEXT[currentLang];
+    modeBookletBtn.textContent = t.booklet;
+    modeScrollBtn.textContent = t.scroll;
+    if (spreadToggleLabel) spreadToggleLabel.textContent = t.spread;
+    if (tocOpenLabel) tocOpenLabel.textContent = t.contents;
+    if (tocTitle) tocTitle.textContent = t.tocTitle;
+    prevBtn.textContent = t.prev;
+    nextBtn.textContent = t.next;
+    if (restartBtn) restartBtn.textContent = t.restart;
+
+    langKaBtn.classList.toggle('active', currentLang === 'ka');
+    langEnBtn.classList.toggle('active', currentLang === 'en');
+    updateThemeButtonText();
+
+    try {
+      localStorage.setItem('metaphora_lang', currentLang);
+    } catch (_) {}
+
+    buildTOC();
+    render(reanimate);
+  }
 
   /* ========================================================================
      Table of Contents & Navigation
@@ -267,12 +473,20 @@
       const li = document.createElement('li');
       li.className = 'toc-item';
       li.dataset.page = pNum;
+
+      const primary = currentLang === 'en'
+        ? (page.dataset.titleEn || '')
+        : (page.dataset.titleKa || '');
+      const secondary = currentLang === 'en'
+        ? ''
+        : (page.dataset.titleEn || '');
+
       li.innerHTML = `
         <button type="button">
           <span class="toc-num">${pad(pNum)}</span>
           <span class="toc-label">
-            <span class="toc-label-ka">${page.dataset.titleKa || ''}</span>
-            <span class="toc-label-en">${page.dataset.titleEn || ''}</span>
+            <span class="toc-label-ka">${primary}</span>
+            ${secondary ? `<span class="toc-label-en">${secondary}</span>` : ''}
           </span>
         </button>
       `;
@@ -421,6 +635,14 @@
     }, 50);
   });
 
+  langKaBtn.addEventListener('click', () => {
+    if (currentLang !== 'ka') applyLanguage('ka', true);
+  });
+
+  langEnBtn.addEventListener('click', () => {
+    if (currentLang !== 'en') applyLanguage('en', true);
+  });
+
   spreadToggleBtn.addEventListener('click', () => {
     spreadMode = !spreadMode;
     render(true);
@@ -432,10 +654,6 @@
     });
   }
 
-  printBtn.addEventListener('click', () => {
-    finishAllTyping();
-    window.print();
-  });
   tocOpenBtn.addEventListener('click', openTOC);
   tocCloseBtn.addEventListener('click', closeTOC);
   tocBackdrop.addEventListener('click', closeTOC);
@@ -464,7 +682,7 @@
     }
   });
 
-  /* Touch Swipe Support for Mobile QR Scanning */
+  /* Touch Swipe Support */
   let touchStartX = 0;
   let touchStartY = 0;
   bookletEl.addEventListener('touchstart', (e) => {
@@ -485,17 +703,6 @@
 
   window.addEventListener('resize', () => render(false));
 
-  /* Auto-reveal author photo if assets/lali-badridze.jpg is added */
-  const authorPhoto = document.getElementById('authorPhoto');
-  if (authorPhoto && authorPhoto.getAttribute('src')) {
-    authorPhoto.addEventListener('load', () => {
-      authorPhoto.style.display = 'block';
-    });
-    authorPhoto.addEventListener('error', () => {
-      authorPhoto.style.display = 'none';
-    });
-  }
-
   /* Restore page from hash if present */
   const hashMatch = window.location.hash.match(/^#page-(\d+)$/);
   if (hashMatch) {
@@ -504,6 +711,5 @@
   }
 
   applyTheme(isLightTheme);
-  buildTOC();
-  render(true);
+  applyLanguage(currentLang, true);
 })();

@@ -30,6 +30,11 @@
         <button id="modeScrollBtn" type="button">სქროლი</button>
       </div>
 
+      <div class="mode-switch" role="group" aria-label="ენის არჩევა">
+        <button id="langKaBtn" class="active" type="button">ქარ</button>
+        <button id="langEnBtn" type="button">ENG</button>
+      </div>
+
       <button id="themeToggleBtn" class="chrome-btn" type="button" title="ნათელი / მუქი ფერები" aria-label="თემის შეცვლა">
         <svg id="themeIconSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg id="themeIconMoon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -38,17 +43,12 @@
 
       <button id="spreadToggleBtn" class="chrome-btn spread-only" type="button" title="ორგვერდიანი გაშლა">
         <svg viewBox="0 0 24 24"><path d="M2 5h9v14H2zM13 5h9v14h-9z"/></svg>
-        <span class="hide-sm">გაშლა</span>
-      </button>
-
-      <button id="printBtn" class="chrome-btn" type="button" title="PDF / ბეჭდვა">
-        <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
-        <span class="hide-sm">PDF</span>
+        <span id="spreadToggleLabel" class="hide-sm">გაშლა</span>
       </button>
 
       <button id="tocOpenBtn" class="chrome-btn" type="button" aria-label="სარჩევი">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span class="hide-sm">სარჩევი</span>
+        <span id="tocOpenLabel" class="hide-sm">სარჩევი</span>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
   <div class="toc-backdrop" id="tocBackdrop"></div>
   <aside class="toc-drawer" id="tocDrawer" aria-label="ბუკლეტის სარჩევი">
     <div class="toc-header">
-      <span class="toc-title">Contents · სარჩევი</span>
+      <span class="toc-title" id="tocTitle">Contents · სარჩევი</span>
       <button class="toc-close" id="tocCloseBtn" type="button" aria-label="დახურვა">×</button>
     </div>
     <ul class="toc-list" id="tocList"></ul>
@@ -87,8 +87,8 @@
           <div class="cover-hero">
             <span class="cover-diamond" aria-hidden="true"></span>
             <h1 class="cover-title-en">The Human<br />Side of<br />Leadership</h1>
-            <p class="cover-title-ka">ლიდერობის ადამიანური განზომილება</p>
-            <p class="cover-subtitle">
+            <p class="cover-title-ka" data-i18n="p1.sub_title">ლიდერობის ადამიანური განზომილება</p>
+            <p class="cover-subtitle" data-i18n="p1.subtitle">
               საკუთარი თავის შეცნობიდან<br />
               ადამიანებისა და ორგანიზაციების<br />
               განვითარებამდე
@@ -106,30 +106,30 @@
       <!-- ===============================================================
            PAGE 02 — 01 / პროგრამის კონცეფცია
            =============================================================== -->
-      <section class="page" data-page="2" data-title-ka="01 · პროგრამის კონცეფცია" data-title-en="Program Concept">
+      <section class="page" data-page="2" data-title-ka="01 · პროგრამის კონცეფცია" data-title-en="01 · Program Concept">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">01</span>
-            <span class="eyebrow-label">პროგრამის კონცეფცია</span>
+            <span class="eyebrow-label" data-i18n="p2.eyebrow">პროგრამის კონცეფცია</span>
           </div>
 
-          <h2 class="display-ka p02-title">ლიდერობა<br />იწყება შიგნიდან.</h2>
+          <h2 class="display-ka p02-title" data-i18n="p2.title">ლიდერობა<br />იწყება შიგნიდან.</h2>
 
-          <p class="lead-ka p02-lead">
+          <p class="lead-ka p02-lead" data-i18n="p2.lead">
             ლიდერობა გაცილებით მეტია, ვიდრე თანამდებობა, სტატუსი ან გადაწყვეტილებების მიღების უფლება.
           </p>
 
           <div class="p02-stack">
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p2.b1">
               ლიდერობის უკან დგას ადამიანი თავისი გამოცდილებით, ღირებულებებით, რწმენებით, ემოციებით, აზროვნების თავისებურებებითა და ხშირად გაუცნობიერებელი ქცევითი მექანიზმებით.
             </p>
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p2.b2">
               სწორედ ეს შინაგანი სამყარო განსაზღვრავს, როგორ იღებს ლიდერი გადაწყვეტილებებს, როგორ ურთიერთობს ადამიანებთან, როგორ რეაგირებს კრიზისზე და რა გარემოს ქმნის გარშემო მყოფებისთვის.
             </p>
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p2.b3">
               <strong>THE HUMAN SIDE OF LEADERSHIP</strong> არის ინტენსიური განვითარების პროგრამა მათთვის, ვისაც სურს, ლიდერობის ახალი საფეხური საკუთარი თავის უკეთ შეცნობით დაიწყოს.
             </p>
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p2.b4">
               ეს არ არის მხოლოდ მენეჯერული უნარების გაუმჯობესების კურსი. ეს არის ინტელექტუალური, ფსიქოლოგიური და პიროვნული განვითარების პროცესი, რომელიც ადამიანს ეხმარება, უფრო ღრმად აზროვნებდეს, უკეთ იცნობდეს საკუთარ თავს, აფართოებდეს ხედვის არეალს და გაცნობიერებულად იყენებდეს საკუთარ გავლენას.
             </p>
           </div>
@@ -143,7 +143,7 @@
       <!-- ===============================================================
            PAGE 03 — 02 / მთავარი იდეა (Split Photo Left)
            =============================================================== -->
-      <section class="page page-split" data-page="3" data-title-ka="02 · მთავარი იდეა" data-title-en="The Leader Behind the Role">
+      <section class="page page-split" data-page="3" data-title-ka="02 · მთავარი იდეა" data-title-en="02 · The Leader Behind the Role">
         <div class="split-media">
           <img src="assets/leader-mask.jpg" alt="ლიდერი როლის მიღმა" />
         </div>
@@ -151,21 +151,21 @@
           <div>
             <div class="eyebrow">
               <span class="eyebrow-num">02</span>
-              <span class="eyebrow-label">მთავარი იდეა</span>
+              <span class="eyebrow-label" data-i18n="p3.eyebrow">მთავარი იდეა</span>
             </div>
 
             <h2 class="display-en split-title-en">The Leader<br />Behind the<br />Role</h2>
-            <p class="split-title-ka">ლიდერი როლის მიღმა</p>
+            <p class="split-title-ka" data-i18n="p3.sub">ლიდერი როლის მიღმა</p>
 
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p3.b1">
               ვინ არის ადამიანი თანამდებობისა და პროფესიული სტატუსის მიღმა? რა მართავს მის გადაწყვეტილებებს? რა განსაზღვრავს მის რეაქციებს? როგორ მოქმედებს მისი პიროვნული გამოცდილება ურთიერთობებზე? რა არის მისი ძლიერი მხარე და რა რჩება მისთვის შეუმჩნეველი?
             </p>
 
-            <blockquote class="pull-quote">
+            <blockquote class="pull-quote" data-i18n="p3.quote">
               ლიდერი ვერ შექმნის განვითარებულ გარემოს, თუ თავად არ არის მზად განვითარებისთვის.
             </blockquote>
 
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p3.b2">
               საკუთარი თავის შეცნობა მხოლოდ ძლიერი და სუსტი მხარეების ცოდნა არ არის. ეს არის საკუთარი აზროვნების, ემოციების, ღირებულებებისა და ქცევის მექანიზმების გაცნობიერება.
             </p>
           </div>
@@ -180,29 +180,29 @@
       <!-- ===============================================================
            PAGE 04 — 03 / პროგრამის მიზანი
            =============================================================== -->
-      <section class="page" data-page="4" data-title-ka="03 · პროგრამის მიზანი" data-title-en="Personal & Professional Growth">
+      <section class="page" data-page="4" data-title-ka="03 · პროგრამის მიზანი" data-title-en="03 · Program Objective">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">03</span>
-            <span class="eyebrow-label">პროგრამის მიზანი</span>
+            <span class="eyebrow-label" data-i18n="p4.eyebrow">პროგრამის მიზანი</span>
           </div>
 
           <h2 class="display-en section-title-en">A New Level of Personal<br />and Professional Growth</h2>
 
-          <p class="lead-ka section-intro">
+          <p class="lead-ka section-intro" data-i18n="p4.intro">
             პროგრამის მიზანია, მონაწილეს მისცეს შესაძლებლობა, გადავიდეს პიროვნული და პროფესიული განვითარების ახალ საფეხურზე — გახდეს არა მხოლოდ უფრო ეფექტიანი ხელმძღვანელი, არამედ უფრო გაცნობიერებული, ინტელექტუალურად მოქნილი, თავდაჯერებული, ემოციურად მომწიფებული და შინაგანად ძლიერი ადამიანი.
           </p>
 
-          <p class="sub-kicker">პროგრამა ხელს უწყობს:</p>
+          <p class="sub-kicker" data-i18n="p4.kicker">პროგრამა ხელს უწყობს:</p>
 
           <ul class="diamond-list">
-            <li>კრიტიკული, ანალიტიკური და სტრატეგიული აზროვნების განვითარებას;</li>
-            <li>საკუთარი შესაძლებლობებისა და შეზღუდვების გაცნობიერებას;</li>
-            <li>ემოციური ინტელექტისა და შინაგანი მდგრადობის გაძლიერებას;</li>
-            <li>ადამიანების ქცევისა და მოტივაციის უკეთ გაგებას;</li>
-            <li>რთულ სიტუაციებში გააზრებული გადაწყვეტილებების მიღებას;</li>
-            <li>საკუთარი გავლენის გაცნობიერებულ გამოყენებას;</li>
-            <li>ადამიანებისა და ორგანიზაციების განვითარების ხელშეწყობას.</li>
+            <li data-i18n="p4.l1">კრიტიკული, ანალიტიკური და სტრატეგიული აზროვნების განვითარებას;</li>
+            <li data-i18n="p4.l2">საკუთარი შესაძლებლობებისა და შეზღუდვების გაცნობიერებას;</li>
+            <li data-i18n="p4.l3">ემოციური ინტელექტისა და შინაგანი მდგრადობის გაძლიერებას;</li>
+            <li data-i18n="p4.l4">ადამიანების ქცევისა და მოტივაციის უკეთ გაგებას;</li>
+            <li data-i18n="p4.l5">რთულ სიტუაციებში გააზრებული გადაწყვეტილებების მიღებას;</li>
+            <li data-i18n="p4.l6">საკუთარი გავლენის გაცნობიერებულ გამოყენებას;</li>
+            <li data-i18n="p4.l7">ადამიანებისა და ორგანიზაციების განვითარების ხელშეწყობას.</li>
           </ul>
         </div>
         <footer class="page-footer">
@@ -214,30 +214,30 @@
       <!-- ===============================================================
            PAGE 05 — 04 / ვისთვის არის პროგრამა?
            =============================================================== -->
-      <section class="page" data-page="5" data-title-ka="04 · ვისთვის არის პროგრამა?" data-title-en="Who Is This Program For?">
+      <section class="page" data-page="5" data-title-ka="04 · ვისთვის არის პროგრამა?" data-title-en="04 · Who Is This Program For?">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">04</span>
-            <span class="eyebrow-label">ვისთვის არის პროგრამა?</span>
+            <span class="eyebrow-label" data-i18n="p5.eyebrow">ვისთვის არის პროგრამა?</span>
           </div>
 
           <h2 class="display-en section-title-en">Who Is This<br />Program For?</h2>
 
-          <p class="body-ka section-intro">
+          <p class="body-ka section-intro" data-i18n="p5.intro">
             პროგრამა განკუთვნილია ადამიანებისთვის, რომლებსაც უკვე აქვთ პროფესიული გამოცდილება და ლიდერული პასუხისმგებლობა — ან მზად არიან უფრო ფართო პასუხისმგებლობისთვის.
           </p>
 
           <ul class="diamond-list">
-            <li>კომპანიის დამფუძნებლებისა და მფლობელებისთვის;</li>
-            <li>CEO-ებისა და აღმასრულებელი დირექტორებისთვის;</li>
-            <li>დირექტორთა საბჭოს წევრებისთვის;</li>
-            <li>მაღალი და საშუალო რგოლის ხელმძღვანელებისთვის;</li>
-            <li>დეპარტამენტებისა და გუნდების ხელმძღვანელებისთვის;</li>
-            <li>HR დირექტორებისა და ორგანიზაციული განვითარების ლიდერებისთვის;</li>
-            <li>მეწარმეებისა და ბიზნესის განვითარებაზე პასუხისმგებელი პირებისთვის.</li>
+            <li data-i18n="p5.l1">კომპანიის დამფუძნებლებისა და მფლობელებისთვის;</li>
+            <li data-i18n="p5.l2">CEO-ებისა და აღმასრულებელი დირექტორებისთვის;</li>
+            <li data-i18n="p5.l3">დირექტორთა საბჭოს წევრებისთვის;</li>
+            <li data-i18n="p5.l4">მაღალი და საშუალო რგოლის ხელმძღვანელებისთვის;</li>
+            <li data-i18n="p5.l5">დეპარტამენტებისა და გუნდების ხელმძღვანელებისთვის;</li>
+            <li data-i18n="p5.l6">HR დირექტორებისა და ორგანიზაციული განვითარების ლიდერებისთვის;</li>
+            <li data-i18n="p5.l7">მეწარმეებისა და ბიზნესის განვითარებაზე პასუხისმგებელი პირებისთვის.</li>
           </ul>
 
-          <div class="highlight-callout">
+          <div class="highlight-callout" data-i18n="p5.callout">
             განსაკუთრებით მათთვის, ვინც უკვე მიაღწია პროფესიულ წარმატებას, თუმცა გრძნობს, რომ განვითარების შემდეგი ეტაპი მხოლოდ ახალი ცოდნის მიღება აღარ არის.
           </div>
         </div>
@@ -250,11 +250,11 @@
       <!-- ===============================================================
            PAGE 06 — 05 / განვითარების მიმართულებები
            =============================================================== -->
-      <section class="page" data-page="6" data-title-ka="05 · განვითარების მიმართულებები" data-title-en="What Will You Develop?">
+      <section class="page" data-page="6" data-title-ka="05 · განვითარების მიმართულებები" data-title-en="05 · What Will You Develop?">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">05</span>
-            <span class="eyebrow-label">განვითარების მიმართულებები</span>
+            <span class="eyebrow-label" data-i18n="p6.eyebrow">განვითარების მიმართულებები</span>
           </div>
 
           <h2 class="display-en section-title-en">What Will You Develop?</h2>
@@ -262,38 +262,38 @@
           <div class="pillars-grid">
             <article class="pillar-card">
               <p class="pillar-en">Self-Awareness</p>
-              <h3 class="pillar-ka">თვითშემეცნება</h3>
-              <p class="pillar-desc">საკუთარი თავის უკეთ შეცნობა, პიროვნული თავისებურებების, ღირებულებების, მოტივებისა და ქცევითი პატერნების გაცნობიერება.</p>
+              <h3 class="pillar-ka" data-i18n="p6.c1_t">თვითშემეცნება</h3>
+              <p class="pillar-desc" data-i18n="p6.c1_d">საკუთარი თავის უკეთ შეცნობა, პიროვნული თავისებურებების, ღირებულებების, მოტივებისა და ქცევითი პატერნების გაცნობიერება.</p>
             </article>
 
             <article class="pillar-card">
               <p class="pillar-en">Intellectual Development</p>
-              <h3 class="pillar-ka">ინტელექტუალური განვითარება</h3>
-              <p class="pillar-desc">კრიტიკული, ანალიტიკური და სტრატეგიული აზროვნება, ინტელექტუალური მოქნილობა და განსხვავებული პერსპექტივების დანახვის უნარი.</p>
+              <h3 class="pillar-ka" data-i18n="p6.c2_t">ინტელექტუალური განვითარება</h3>
+              <p class="pillar-desc" data-i18n="p6.c2_d">კრიტიკული, ანალიტიკური და სტრატეგიული აზროვნება, ინტელექტუალური მოქნილობა და განსხვავებული პერსპექტივების დანახვის უნარი.</p>
             </article>
 
             <article class="pillar-card">
               <p class="pillar-en">Emotional Intelligence</p>
-              <h3 class="pillar-ka">ემოციური ინტელექტი</h3>
-              <p class="pillar-desc">ემოციების ამოცნობა და რეგულაცია, შინაგანი მდგრადობა, ფსიქოლოგიური მოქნილობა და სტრესთან გამკლავება.</p>
+              <h3 class="pillar-ka" data-i18n="p6.c3_t">ემოციური ინტელექტი</h3>
+              <p class="pillar-desc" data-i18n="p6.c3_d">ემოციების ამოცნობა და რეგულაცია, შინაგანი მდგრადობა, ფსიქოლოგიური მოქნილობა და სტრესთან გამკლავება.</p>
             </article>
 
             <article class="pillar-card">
               <p class="pillar-en">Confidence &amp; Inner Strength</p>
-              <h3 class="pillar-ka">თავდაჯერება და შინაგანი ძალა</h3>
-              <p class="pillar-desc">თავდაჯერებულობა, საკუთარი პოზიციის დაცვა, პიროვნული რესურსების გაცნობიერება და პასუხისმგებლობის აღება.</p>
+              <h3 class="pillar-ka" data-i18n="p6.c4_t">თავდაჯერება და შინაგანი ძალა</h3>
+              <p class="pillar-desc" data-i18n="p6.c4_d">თავდაჯერებულობა, საკუთარი პოზიციის დაცვა, პიროვნული რესურსების გაცნობიერება და პასუხისმგებლობის აღება.</p>
             </article>
 
             <article class="pillar-card">
               <p class="pillar-en">Human Relations &amp; Influence</p>
-              <h3 class="pillar-ka">ურთიერთობები და გავლენა</h3>
-              <p class="pillar-desc">ადამიანების ფსიქოლოგიის გაგება, ნდობის შექმნა, რთული ურთიერთობების მართვა და ეფექტიანი კომუნიკაცია.</p>
+              <h3 class="pillar-ka" data-i18n="p6.c5_t">ურთიერთობები და გავლენა</h3>
+              <p class="pillar-desc" data-i18n="p6.c5_d">ადამიანების ფსიქოლოგიის გაგება, ნდობის შექმნა, რთული ურთიერთობების მართვა და ეფექტიანი კომუნიკაცია.</p>
             </article>
 
             <article class="pillar-card">
               <p class="pillar-en">Organizational Development</p>
-              <h3 class="pillar-ka">ორგანიზაციული განვითარება</h3>
-              <p class="pillar-desc">გუნდის განვითარება, ორგანიზაციული კულტურის გააზრება და ისეთი გარემოს შექმნა, სადაც ადამიანები პასუხისმგებლობასა და ინიციატივას ავლენენ.</p>
+              <h3 class="pillar-ka" data-i18n="p6.c6_t">ორგანიზაციული განვითარება</h3>
+              <p class="pillar-desc" data-i18n="p6.c6_d">გუნდის განვითარება, ორგანიზაციული კულტურის გააზრება და ისეთი გარემოს შექმნა, სადაც ადამიანები პასუხისმგებლობასა და ინიციატივას ავლენენ.</p>
             </article>
           </div>
         </div>
@@ -306,11 +306,11 @@
       <!-- ===============================================================
            PAGE 07 — 06 / პროგრამის სტრუქტურა
            =============================================================== -->
-      <section class="page" data-page="7" data-title-ka="06 · პროგრამის სტრუქტურა" data-title-en="Two Dimensions of Leadership">
+      <section class="page" data-page="7" data-title-ka="06 · პროგრამის სტრუქტურა" data-title-en="06 · Program Structure">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">06</span>
-            <span class="eyebrow-label">პროგრამის სტრუქტურა</span>
+            <span class="eyebrow-label" data-i18n="p7.eyebrow">პროგრამის სტრუქტურა</span>
           </div>
 
           <h2 class="display-en section-title-en">Two Dimensions of Leadership</h2>
@@ -319,25 +319,25 @@
             <div class="dim-col">
               <p class="dim-part">Part I</p>
               <h3 class="dim-en">The Inner<br />Leader</h3>
-              <p class="dim-ka">ლიდერი საკუთარ თავთან</p>
-              <p class="body-ka">
+              <p class="dim-ka" data-i18n="p7.p1_sub">ლიდერი საკუთარ თავთან</p>
+              <p class="body-ka" data-i18n="p7.p1_desc">
                 პირველი მოდული ეძღვნება ლიდერის შინაგან სამყაროს: თვითშემეცნებას, პიროვნულ მექანიზმებს, ემოციებს, აზროვნებას, გადაწყვეტილებებსა და შინაგან რესურსებს.
               </p>
-              <p class="dim-meta">6 შეხვედრა</p>
+              <p class="dim-meta" data-i18n="p7.p1_meta">6 შეხვედრა</p>
             </div>
 
             <div class="dim-col">
               <p class="dim-part">Part II</p>
               <h3 class="dim-en">The Human Side<br />of Leadership</h3>
-              <p class="dim-ka">ლიდერი ადამიანებთან და ორგანიზაციასთან</p>
-              <p class="body-ka">
+              <p class="dim-ka" data-i18n="p7.p2_sub">ლიდერი ადამიანებთან და ორგანიზაციასთან</p>
+              <p class="body-ka" data-i18n="p7.p2_desc">
                 მეორე მოდული ყურადღებას ამახვილებს ადამიანის ფსიქოლოგიაზე, ჯგუფურ პროცესებზე, ურთიერთობებზე, გავლენაზე, ორგანიზაციულ კულტურასა და ლიდერის პასუხისმგებლობაზე.
               </p>
-              <p class="dim-meta">6 შეხვედრა</p>
+              <p class="dim-meta" data-i18n="p7.p2_meta">6 შეხვედრა</p>
             </div>
           </div>
 
-          <div class="summary-banner">
+          <div class="summary-banner" data-i18n="p7.banner">
             12 ინტენსიური შეხვედრა &nbsp;·&nbsp; სულ 36 საათი
           </div>
         </div>
@@ -348,34 +348,34 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 08 — 07 / მეთოდოლოგია (Split Photo Right — Complete!)
+           PAGE 08 — 07 / მეთოდოლოგია (Split Photo Right)
            =============================================================== -->
-      <section class="page page-split page-split-right" data-page="8" data-title-ka="07 · მეთოდოლოგია" data-title-en="Experience, Not Just Theory">
+      <section class="page page-split page-split-right" data-page="8" data-title-ka="07 · მეთოდოლოგია" data-title-en="07 · Methodology">
         <div class="split-body">
           <div>
             <div class="eyebrow">
               <span class="eyebrow-num">07</span>
-              <span class="eyebrow-label">მეთოდოლოგია</span>
+              <span class="eyebrow-label" data-i18n="p8.eyebrow">მეთოდოლოგია</span>
             </div>
 
             <h2 class="display-en split-title-en">Experience,<br />Not Just Theory</h2>
 
-            <p class="body-ka" style="font-size: 11.4px; line-height: 1.56;">
+            <p class="body-ka" style="font-size: 11.4px; line-height: 1.56;" data-i18n="p8.intro">
               პროგრამა არ ეფუძნება მხოლოდ ლექციებსა და თეორიული მასალის გადაცემას. მისი მთავარი თავისებურება გამოცდილებაზე დაფუძნებული სწავლებაა — მონაწილე იკვლევს საკუთარ თავს, აკვირდება საკუთარ ქცევას, ამოწმებს შეხედულებებს, მონაწილეობს ჯგუფურ პროცესებში და სწავლობს ახალი შესაძლებლობების გამოყენებას.
             </p>
 
             <ul class="diamond-list method-list">
-              <li>ფსიქოლოგიურ და ფსიქოთერაპიულ მეთოდებს თვითშემეცნებისთვის;</li>
-              <li>არტთერაპიულ და შემოქმედებით ტექნიკებს;</li>
-              <li>ფსიქოდრამის ელემენტებს;</li>
-              <li>ქოუჩინგის ინსტრუმენტებს;</li>
-              <li>მეტაფორულ და ნარატიულ ტექნიკებს;</li>
-              <li>ჯგუფურ მუშაობასა და პროფესიულ დისკუსიებს;</li>
-              <li>ბიზნესქეისებსა და სიმულაციებს;</li>
-              <li>ინდივიდუალურ რეფლექსიას.</li>
+              <li data-i18n="p8.l1">ფსიქოლოგიურ და ფსიქოთერაპიულ მეთოდებს თვითშემეცნებისთვის;</li>
+              <li data-i18n="p8.l2">არტთერაპიულ და შემოქმედებით ტექნიკებს;</li>
+              <li data-i18n="p8.l3">ფსიქოდრამის ელემენტებს;</li>
+              <li data-i18n="p8.l4">ქოუჩინგის ინსტრუმენტებს;</li>
+              <li data-i18n="p8.l5">მეტაფორულ და ნარატიულ ტექნიკებს;</li>
+              <li data-i18n="p8.l6">ჯგუფურ მუშაობასა და პროფესიულ დისკუსიებს;</li>
+              <li data-i18n="p8.l7">ბიზნესქეისებსა და სიმულაციებს;</li>
+              <li data-i18n="p8.l8">ინდივიდუალურ რეფლექსიას.</li>
             </ul>
 
-            <p class="method-disclaimer">
+            <p class="method-disclaimer" data-i18n="p8.disclaimer">
               გამოყენებული მეთოდები ემსახურება პიროვნულ და ლიდერულ განვითარებას და არ წარმოადგენს კლინიკურ ფსიქოთერაპიას.
             </p>
           </div>
@@ -393,11 +393,11 @@
       <!-- ===============================================================
            PAGE 09 — 08 / პროგრამის განსაკუთრებული კომპონენტები
            =============================================================== -->
-      <section class="page" data-page="9" data-title-ka="08 · განსაკუთრებული კომპონენტები" data-title-en="Beyond the Classroom">
+      <section class="page" data-page="9" data-title-ka="08 · განსაკუთრებული კომპონენტები" data-title-en="08 · Beyond the Classroom">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">08</span>
-            <span class="eyebrow-label">განსაკუთრებული კომპონენტები</span>
+            <span class="eyebrow-label" data-i18n="p9.eyebrow">განსაკუთრებული კომპონენტები</span>
           </div>
 
           <h2 class="display-en section-title-en">Beyond the Classroom</h2>
@@ -405,22 +405,22 @@
           <div class="components-grid">
             <article class="comp-card">
               <h3 class="comp-en">Individual Leadership<br />Profile</h3>
-              <p class="comp-ka">საკუთარი ლიდერული სტილის, ძლიერი მხარეების, განვითარების მიმართულებებისა და ადამიანებზე გავლენის გააზრება.</p>
+              <p class="comp-ka" data-i18n="p9.c1">საკუთარი ლიდერული სტილის, ძლიერი მხარეების, განვითარების მიმართულებებისა და ადამიანებზე გავლენის გააზრება.</p>
             </article>
 
             <article class="comp-card">
               <h3 class="comp-en">Real Business<br />Cases</h3>
-              <p class="comp-ka">რეალური მენეჯერული გამოწვევების განხილვა და სხვადასხვა პერსპექტივიდან გააზრება.</p>
+              <p class="comp-ka" data-i18n="p9.c2">რეალური მენეჯერული გამოწვევების განხილვა და სხვადასხვა პერსპექტივიდან გააზრება.</p>
             </article>
 
             <article class="comp-card">
               <h3 class="comp-en">Personal Leadership<br />Development Plan</h3>
-              <p class="comp-ka">პირადი განვითარების პრიორიტეტებისა და სამოქმედო გეგმის ჩამოყალიბება.</p>
+              <p class="comp-ka" data-i18n="p9.c3">პირადი განვითარების პრიორიტეტებისა და სამოქმედო გეგმის ჩამოყალიბება.</p>
             </article>
 
             <article class="comp-card">
               <h3 class="comp-en">My Leadership<br />Philosophy</h3>
-              <p class="comp-ka">საკუთარი ლიდერული ღირებულებების, პრინციპებისა და გრძელვადიანი ხედვის ჩამოყალიბება.</p>
+              <p class="comp-ka" data-i18n="p9.c4">საკუთარი ლიდერული ღირებულებების, პრინციპებისა და გრძელვადიანი ხედვის ჩამოყალიბება.</p>
             </article>
           </div>
         </div>
@@ -433,32 +433,32 @@
       <!-- ===============================================================
            PAGE 10 — 09 / პროგრამის ინტენსივობა
            =============================================================== -->
-      <section class="page page-ambient" data-page="10" data-title-ka="09 · პროგრამის ინტენსივობა" data-title-en="A Challenge for Growth">
+      <section class="page page-ambient" data-page="10" data-title-ka="09 · პროგრამის ინტენსივობა" data-title-en="09 · A Challenge for Growth">
         <img class="page-bg-img" src="assets/light-beams.jpg" alt="" aria-hidden="true" />
         <div class="ambient-scrim" aria-hidden="true"></div>
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">09</span>
-            <span class="eyebrow-label">პროგრამის ინტენსივობა</span>
+            <span class="eyebrow-label" data-i18n="p10.eyebrow">პროგრამის ინტენსივობა</span>
           </div>
 
           <h2 class="display-en section-title-en">A Challenge<br />for Growth</h2>
 
-          <p class="challenge-lead">
+          <p class="challenge-lead" data-i18n="p10.lead">
             ეს პროგრამა არ არის მათთვის, ვისაც მხოლოდ ახალი სერტიფიკატის მიღება სურს.
           </p>
 
           <div class="challenge-stack">
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p10.b1">
               <strong>THE HUMAN SIDE OF LEADERSHIP</strong> მოითხოვს სერიოზულ ჩართულობას, დროს, კონცენტრაციას, ინტელექტუალურ აქტიურობასა და საკუთარ თავთან გულწრფელ მუშაობას.
             </p>
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p10.b2">
               მონაწილეებს მოუწევთ საკუთარი შეხედულებების გადახედვა, რთული საკითხების გაანალიზება, განსხვავებული მოსაზრებების მოსმენა და მიღებული ცოდნის რეალურ პროფესიულ გარემოში გამოყენება.
             </p>
-            <p class="body-ka">
+            <p class="body-ka" data-i18n="p10.b3">
               პროგრამა ეფუძნება კონფიდენციალურობას, ურთიერთპატივისცემასა და პირადი საზღვრების დაცვას.
             </p>
-            <p class="body-ka" style="color: var(--cream);">
+            <p class="body-ka" style="color: var(--cream);" data-i18n="p10.b4">
               აქ არავინ მიიღებს მზა პასუხებს ყველა კითხვაზე. მონაწილეები ისწავლიან, როგორ დასვან უკეთესი კითხვები, დაინახონ მეტი შესაძლებლობა და მიიღონ გაცნობიერებული გადაწყვეტილებები.
             </p>
           </div>
@@ -472,11 +472,11 @@
       <!-- ===============================================================
            PAGE 11 — 10 / ავტორი და წამყვანი
            =============================================================== -->
-      <section class="page" data-page="11" data-title-ka="10 · ავტორი და წამყვანი" data-title-en="Lali Badridze">
+      <section class="page" data-page="11" data-title-ka="10 · ავტორი და წამყვანი" data-title-en="10 · Author & Facilitator">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">10</span>
-            <span class="eyebrow-label">ავტორი და წამყვანი</span>
+            <span class="eyebrow-label" data-i18n="p11.eyebrow">ავტორი და წამყვანი</span>
           </div>
 
           <div class="author-layout">
@@ -489,23 +489,23 @@
 
             <div>
               <h2 class="author-name-en">Lali<br />Badridze</h2>
-              <p class="author-name-ka">ლალი ბადრიძე</p>
-              <p class="author-roles">
+              <p class="author-name-ka" data-i18n="p11.name_sub">ლალი ბადრიძე</p>
+              <p class="author-roles" data-i18n="p11.roles">
                 ფსიქოთერაპევტი · პროფესიული ქოუჩი (ICF) · ლექტორი · ტრენერი და მოტივაციური სპიკერი
               </p>
 
               <div class="author-bio">
-                <p>
+                <p data-i18n="p11.b1">
                   პოზიტიური ფსიქოთერაპიის ასოციაციის პრეზიდენტი.<br />
                   IDC-ის, ვისბადენის აკადემიის ოფიციალური ცენტრის დირექტორი.
                 </p>
-                <p>
+                <p data-i18n="p11.b2">
                   ლალის პროფესიული საქმიანობა აერთიანებს ფსიქოლოგიას, ფსიქოთერაპიას, ქოუჩინგს, განათლებასა და ადამიანების განვითარების პრაქტიკულ მეთოდებს.
                 </p>
-                <p>
+                <p data-i18n="p11.b3">
                   მისი მუშაობის მთავარი მიმართულებაა ადამიანის შინაგანი რესურსების აღმოჩენა, პიროვნული ზრდის ხელშეწყობა, ურთიერთობების ფსიქოლოგიის გააზრება და ადამიანური პოტენციალის განვითარება.
                 </p>
-                <p>
+                <p data-i18n="p11.b4">
                   პროგრამა შექმნილია ამ პროფესიული გამოცდილების საფუძველზე და აერთიანებს ფსიქოლოგიურ სიღრმეს, თანამედროვე ლიდერობის ხედვებსა და პრაქტიკულ მენეჯერულ გამოწვევებს.
                 </p>
               </div>
@@ -521,55 +521,55 @@
       <!-- ===============================================================
            PAGE 12 — 11 / ორგანიზაციული ინფორმაცია
            =============================================================== -->
-      <section class="page" data-page="12" data-title-ka="11 · ორგანიზაციული ინფორმაცია" data-title-en="Program Details">
+      <section class="page" data-page="12" data-title-ka="11 · ორგანიზაციული ინფორმაცია" data-title-en="11 · Program Details">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">11</span>
-            <span class="eyebrow-label">ორგანიზაციული ინფორმაცია</span>
+            <span class="eyebrow-label" data-i18n="p12.eyebrow">ორგანიზაციული ინფორმაცია</span>
           </div>
 
           <h2 class="display-en section-title-en">Program Details</h2>
 
           <div class="details-table">
             <div class="detail-row">
-              <span class="detail-key">ფორმატი</span>
+              <span class="detail-key" data-i18n="p12.k1">ფორმატი</span>
               <span class="detail-val en-serif">Executive Development Program</span>
             </div>
             <div class="detail-row">
-              <span class="detail-key">ხანგრძლივობა</span>
-              <span class="detail-val">12 შეხვედრა</span>
+              <span class="detail-key" data-i18n="p12.k2">ხანგრძლივობა</span>
+              <span class="detail-val" data-i18n="p12.v2">12 შეხვედრა</span>
             </div>
             <div class="detail-row">
-              <span class="detail-key">საერთო დრო</span>
-              <span class="detail-val">36 საათი</span>
+              <span class="detail-key" data-i18n="p12.k3">საერთო დრო</span>
+              <span class="detail-val" data-i18n="p12.v3">36 საათი</span>
             </div>
             <div class="detail-row">
-              <span class="detail-key">სიხშირე</span>
-              <span class="detail-val">
+              <span class="detail-key" data-i18n="p12.k4">სიხშირე</span>
+              <span class="detail-val" data-i18n="p12.v4">
                 კვირაში ერთხელ
                 <span class="detail-sub">ერთი შეხვედრა — 3 საათი</span>
               </span>
             </div>
             <div class="detail-row">
-              <span class="detail-key">ადგილი</span>
-              <span class="detail-val">Metaphora, თბილისი</span>
+              <span class="detail-key" data-i18n="p12.k5">ადგილი</span>
+              <span class="detail-val" data-i18n="p12.v5">Metaphora, თბილისი</span>
             </div>
             <div class="detail-row">
-              <span class="detail-key">ინვესტიცია</span>
-              <span class="detail-val">
+              <span class="detail-key" data-i18n="p12.k6">ინვესტიცია</span>
+              <span class="detail-val" data-i18n="p12.v6">
                 2,500 ლარი
                 <span class="detail-sub">+ დღგ</span>
               </span>
             </div>
             <div class="detail-row">
-              <span class="detail-key">მიღება</span>
-              <span class="detail-val">განაცხადი და ინდივიდუალური გასაუბრება</span>
+              <span class="detail-key" data-i18n="p12.k7">მიღება</span>
+              <span class="detail-val" data-i18n="p12.v7">განაცხადი და ინდივიდუალური გასაუბრება</span>
             </div>
           </div>
 
           <div class="limited-box">
-            <p class="limited-kicker">შეზღუდული ადგილები</p>
-            <p class="limited-desc">
+            <p class="limited-kicker" data-i18n="p12.lim_k">შეზღუდული ადგილები</p>
+            <p class="limited-desc" data-i18n="p12.lim_d">
               ჯგუფი დაკომპლექტდება ინდივიდუალური განაცხადისა და ავტორთან გასაუბრების საფუძველზე.
             </p>
           </div>
@@ -590,23 +590,23 @@
           <p class="cover-kicker">The Leader Behind the Role</p>
 
           <div class="reflection-body">
-            <p class="body-ka" style="color: var(--cream); font-size: 13px;">
+            <p class="body-ka" style="color: var(--cream); font-size: 13px;" data-i18n="p13.b1">
               შესაძლოა, უკვე იცოდე, როგორ მართო ბიზნესი, როგორ მიიღო გადაწყვეტილებები, როგორ შექმნა სტრატეგია და როგორ მიაღწიო შედეგებს.
             </p>
-            <p class="reflection-q">
+            <p class="reflection-q" data-i18n="p13.q">
               მაგრამ რამდენად კარგად იცნობ ადამიანს, რომელიც ამ ყველაფერს აკეთებს?<br />
               რამდენად იცი, რა განსაზღვრავს შენს რეაქციებს, არჩევანს, ურთიერთობებსა და გავლენას?
             </p>
-            <p class="body-ka" style="font-size: 12px;">
+            <p class="body-ka" style="font-size: 12px;" data-i18n="p13.b2">
               ლიდერობა არ მთავრდება მაშინ, როდესაც სხვების მართვას სწავლობ. სწორედ მაშინ იწყება უფრო მნიშვნელოვანი პროცესი: საკუთარი თავის განვითარება.
             </p>
             <h2 class="reflection-motto">Leadership<br />Begins Within.</h2>
-            <p class="body-ka" style="font-size: 11.8px;">
+            <p class="body-ka" style="font-size: 11.8px;" data-i18n="p13.b3">
               <strong>THE HUMAN SIDE OF LEADERSHIP</strong> არის მოწვევა მათთვის, ვისაც სურს, პროფესიულ წარმატებას პიროვნული სიმწიფე, ინტელექტუალური განვითარება და ადამიანური სიღრმე შემატოს.
             </p>
           </div>
 
-          <p class="reflection-closing">
+          <p class="reflection-closing" data-i18n="p13.closing">
             რადგან ორგანიზაციის განვითარება იწყება ადამიანების განვითარებით.<br />
             და ლიდერის განვითარება იწყება საკუთარი თავით.
           </p>
@@ -616,11 +616,11 @@
       <!-- ===============================================================
            PAGE 14 — BACK COVER
            =============================================================== -->
-      <section class="page" data-page="14" data-title-ka="Metaphora" data-title-en="Back Cover">
+      <section class="page" data-page="14" data-title-ka="Metaphora" data-title-en="Metaphora · Back Cover">
         <div class="backcover-content">
           <span class="cover-diamond" aria-hidden="true"></span>
           <h2 class="backcover-brand">Metaphora</h2>
-          <p class="backcover-tagline">
+          <p class="backcover-tagline" data-i18n="p14.tagline">
             ადგილი იდეებისთვის, ადამიანებისთვის და განვითარების ახალი შესაძლებლობებისთვის.
           </p>
           <p class="backcover-city">Tbilisi</p>
