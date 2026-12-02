@@ -95,9 +95,9 @@
         <span id="spreadToggleLabel" class="hide-sm">გაშლა</span>
       </button>
 
-      <button id="tocOpenBtn" class="chrome-btn" type="button" aria-label="სარჩევი">
+      <button id="tocOpenBtn" class="chrome-btn" type="button" aria-label="Contents · სარჩევი">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span id="tocOpenLabel" class="hide-sm">სარჩევი</span>
+        <span id="tocOpenLabel">Contents · სარჩევი</span>
       </button>
     </div>
   </header>
@@ -105,26 +105,23 @@
   <!-- Vertical Control Menu directly beneath METAPHORA -->
   <nav class="vertical-menu" id="verticalMenu" aria-label="ბუკლეტის პარამეტრები">
     <button id="modeToggleBtn" class="vmenu-btn" type="button" title="ბუკლეტი / სქროლი" aria-label="კითხვის რეჟიმის შეცვლა">
-      <svg id="modeIconScroll" viewBox="0 0 24 24"><path d="M8 6h8M8 12h8M8 18h8M4 6h.01M4 12h.01M4 18h.01"/></svg>
-      <svg id="modeIconBooklet" viewBox="0 0 24 24" style="display:none;"><path d="M4 5h16v14H4zM12 5v14"/></svg>
-      <span id="modeToggleLabel">სქროლი</span>
+      <svg id="modeIconBooklet" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM12 5v14"/></svg>
+      <svg id="modeIconScroll" viewBox="0 0 24 24" style="display:none;"><path d="M8 6h8M8 12h8M8 18h8M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <span id="modeToggleLabel">ბუკლეტი</span>
     </button>
 
-    <button id="langToggleBtn" class="vmenu-btn" type="button" title="ქართული / English" aria-label="ენის შეცვლა">
+    <button id="langToggleBtn" class="vmenu-btn vmenu-icon-only" type="button" title="ქართული / English" aria-label="ენის შეცვლა">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-      <span id="langToggleLabel">ENG</span>
     </button>
 
-    <button id="themeToggleBtn" class="vmenu-btn" type="button" title="ნათელი / მუქი ფერები" aria-label="თემის შეცვლა">
+    <button id="themeToggleBtn" class="vmenu-btn vmenu-icon-only" type="button" title="ნათელი / მუქი ფერები" aria-label="თემის შეცვლა">
       <svg id="themeIconSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg id="themeIconMoon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <span id="themeToggleLabel">ნათელი</span>
     </button>
 
-    <button id="soundToggleBtn" class="vmenu-btn active" type="button" title="ხმის ჩართვა / გამორთვა" aria-label="ხმის მართვა">
+    <button id="soundToggleBtn" class="vmenu-btn vmenu-icon-only active" type="button" title="ხმის ჩართვა / გამორთვა" aria-label="ხმის მართვა">
       <svg id="soundIconOn" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
       <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none;"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
-      <span id="soundToggleLabel">ხმა</span>
     </button>
   </nav>
 

@@ -246,11 +246,9 @@
      Theme Toggle (Dark Midnight Navy <-> Warm Ivory Cream)
      ======================================================================== */
   function updateThemeButtonText() {
-    const t = UI_TEXT[currentLang];
-    if (themeIconSun && themeIconMoon && themeToggleLabel) {
+    if (themeIconSun && themeIconMoon) {
       themeIconSun.style.display = isLightTheme ? 'none' : 'block';
       themeIconMoon.style.display = isLightTheme ? 'block' : 'none';
-      themeToggleLabel.textContent = isLightTheme ? t.dark : t.light;
     }
     if (themeToggleBtn) {
       themeToggleBtn.classList.toggle('active', isLightTheme);
@@ -281,11 +279,9 @@
   }
 
   function updateSoundButtonText() {
-    const t = UI_TEXT[currentLang];
-    if (soundIconOn && soundIconOff && soundToggleLabel) {
+    if (soundIconOn && soundIconOff) {
       soundIconOn.style.display = soundEnabled ? 'block' : 'none';
       soundIconOff.style.display = soundEnabled ? 'none' : 'block';
-      soundToggleLabel.textContent = soundEnabled ? t.soundOn : t.soundOff;
     }
     if (soundToggleBtn) {
       soundToggleBtn.classList.toggle('active', soundEnabled);
@@ -545,11 +541,13 @@
     // Update UI chrome labels
     const t = UI_TEXT[currentLang];
     updateModeButtonText();
-    if (langToggleLabel) langToggleLabel.textContent = currentLang === 'ka' ? 'ENG' : 'ქარ';
-    if (langToggleBtn) langToggleBtn.classList.toggle('active', currentLang === 'en');
+    if (langToggleBtn) {
+      langToggleBtn.classList.toggle('active', currentLang === 'en');
+      langToggleBtn.title = currentLang === 'ka' ? 'Switch to English' : 'ქართულზე გადასვლა';
+    }
     if (spreadToggleLabel) spreadToggleLabel.textContent = t.spread;
-    if (tocOpenLabel) tocOpenLabel.textContent = t.contents;
-    if (tocTitle) tocTitle.textContent = t.tocTitle;
+    if (tocOpenLabel) tocOpenLabel.textContent = 'Contents · სარჩევი';
+    if (tocTitle) tocTitle.textContent = 'Contents · სარჩევი';
     prevBtn.textContent = t.prev;
     nextBtn.textContent = t.next;
     if (restartBtn) restartBtn.textContent = t.restart;
@@ -734,9 +732,9 @@
     const t = UI_TEXT[currentLang];
     const isScroll = mode === 'scroll';
     if (modeIconScroll && modeIconBooklet && modeToggleLabel) {
-      modeIconScroll.style.display = isScroll ? 'none' : 'block';
-      modeIconBooklet.style.display = isScroll ? 'block' : 'none';
-      modeToggleLabel.textContent = isScroll ? t.booklet : t.scroll;
+      modeIconBooklet.style.display = isScroll ? 'none' : 'block';
+      modeIconScroll.style.display = isScroll ? 'block' : 'none';
+      modeToggleLabel.textContent = isScroll ? t.scroll : t.booklet;
     }
     if (modeToggleBtn) {
       modeToggleBtn.classList.toggle('active', isScroll);

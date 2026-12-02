@@ -2308,8 +2308,7 @@ body.theme-light .env-flyer-motto {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  min-width: 108px;
+  height: 36px;
   padding: 0 13px;
   border-radius: 999px;
   border: 1px solid rgba(201, 166, 94, 0.24);
@@ -2322,6 +2321,19 @@ body.theme-light .env-flyer-motto {
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: all 0.22s var(--ease-editorial);
+  align-self: flex-start;
+}
+
+.vmenu-btn.vmenu-icon-only {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.vmenu-btn.vmenu-icon-only svg {
+  width: 15px;
+  height: 15px;
 }
 
 .vmenu-btn:hover {
