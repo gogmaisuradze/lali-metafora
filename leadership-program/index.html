@@ -90,23 +90,6 @@
     </button>
 
     <div class="topbar-actions">
-      <button id="modeToggleBtn" class="chrome-btn" type="button" title="ბუკლეტი / სქროლი" aria-label="კითხვის რეჟიმის შეცვლა">
-        <svg id="modeIconScroll" viewBox="0 0 24 24"><path d="M8 6h8M8 12h8M8 18h8M4 6h.01M4 12h.01M4 18h.01"/></svg>
-        <svg id="modeIconBooklet" viewBox="0 0 24 24" style="display:none;"><path d="M4 5h16v14H4zM12 5v14"/></svg>
-        <span id="modeToggleLabel">სქროლი</span>
-      </button>
-
-      <button id="langToggleBtn" class="chrome-btn" type="button" title="ქართული / English" aria-label="ენის შეცვლა">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        <span id="langToggleLabel">ENG</span>
-      </button>
-
-      <button id="themeToggleBtn" class="chrome-btn" type="button" title="ნათელი / მუქი ფერები" aria-label="თემის შეცვლა">
-        <svg id="themeIconSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg id="themeIconMoon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span id="themeToggleLabel" class="hide-sm">ნათელი</span>
-      </button>
-
       <button id="spreadToggleBtn" class="chrome-btn spread-only" type="button" title="ორგვერდიანი გაშლა">
         <svg viewBox="0 0 24 24"><path d="M2 5h9v14H2zM13 5h9v14h-9z"/></svg>
         <span id="spreadToggleLabel" class="hide-sm">გაშლა</span>
@@ -118,6 +101,35 @@
       </button>
     </div>
   </header>
+
+  <!-- Vertical Control Menu directly beneath METAPHORA -->
+  <nav class="vertical-menu" id="verticalMenu" aria-label="ბუკლეტის პარამეტრები">
+    <button id="modeToggleBtn" class="vmenu-btn" type="button" title="ბუკლეტი / სქროლი" aria-label="კითხვის რეჟიმის შეცვლა">
+      <svg id="modeIconScroll" viewBox="0 0 24 24"><path d="M8 6h8M8 12h8M8 18h8M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <svg id="modeIconBooklet" viewBox="0 0 24 24" style="display:none;"><path d="M4 5h16v14H4zM12 5v14"/></svg>
+      <span id="modeToggleLabel">სქროლი</span>
+    </button>
+
+    <button id="langToggleBtn" class="vmenu-btn" type="button" title="ქართული / English" aria-label="ენის შეცვლა">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <span id="langToggleLabel">ENG</span>
+    </button>
+
+    <button id="themeToggleBtn" class="vmenu-btn" type="button" title="ნათელი / მუქი ფერები" aria-label="თემის შეცვლა">
+      <svg id="themeIconSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg id="themeIconMoon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="themeToggleLabel">ნათელი</span>
+    </button>
+
+    <button id="soundToggleBtn" class="vmenu-btn active" type="button" title="ხმის ჩართვა / გამორთვა" aria-label="ხმის მართვა">
+      <svg id="soundIconOn" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none;"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+      <span id="soundToggleLabel">ხმა</span>
+    </button>
+  </nav>
+
+  <!-- Full-Screen Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- Table of Contents Drawer -->
   <div class="toc-backdrop" id="tocBackdrop"></div>
@@ -724,9 +736,9 @@
       </section>
 
       <!-- ===============================================================
-           PAGE 15 — BACK COVER
+           PAGE 15 — BACK COVER & REGISTRATION
            =============================================================== -->
-      <section class="page" data-page="15" data-title-ka="Metaphora" data-title-en="Metaphora · Back Cover">
+      <section class="page" data-page="15" data-title-ka="Metaphora · რეგისტრაცია" data-title-en="Metaphora · Registration">
         <div class="backcover-content">
           <span class="cover-diamond" aria-hidden="true"></span>
           <h2 class="backcover-brand">Metaphora</h2>
@@ -735,8 +747,42 @@
           </p>
           <p class="backcover-city">Tbilisi</p>
 
+          <!-- Registration Box -->
+          <div class="reg-card" id="regCard">
+            <p class="reg-heading" id="regHeading">პროგრამაზე რეგისტრაცია</p>
+
+            <form class="reg-form" id="regForm" novalidate>
+              <input
+                type="text"
+                id="regName"
+                class="reg-input"
+                placeholder="სახელი და გვარი"
+                autocomplete="name"
+                required
+              />
+              <input
+                type="tel"
+                id="regPhone"
+                class="reg-input"
+                placeholder="ტელეფონის ნომერი (მაგ: 599 12 34 56)"
+                autocomplete="tel"
+                required
+              />
+              <p class="reg-error" id="regError" role="alert"></p>
+              <button type="submit" class="gold-cta reg-submit" id="regSubmitBtn">რეგისტრაცია</button>
+            </form>
+
+            <div class="reg-success" id="regSuccess" style="display:none;">
+              <div class="reg-success-icon">✦</div>
+              <h3 class="reg-success-title" id="regSuccessTitle">წარმატებით დარეგისტრირდით!</h3>
+              <p class="reg-success-sub" id="regSuccessSub">
+                მადლობა ინტერესისთვის — ჩვენი გუნდი მალე დაგიკავშირდებათ.
+              </p>
+            </div>
+          </div>
+
           <div class="backcover-actions">
-            <button class="gold-cta" id="restartBtn" type="button">თავიდან დათვალიერება</button>
+            <button class="reg-restart-link" id="restartBtn" type="button">თავიდან დათვალიერება</button>
           </div>
         </div>
       </section>

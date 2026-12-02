@@ -28,6 +28,10 @@
   const themeIconSun = document.getElementById('themeIconSun');
   const themeIconMoon = document.getElementById('themeIconMoon');
   const themeToggleLabel = document.getElementById('themeToggleLabel');
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const soundIconOn = document.getElementById('soundIconOn');
+  const soundIconOff = document.getElementById('soundIconOff');
+  const soundToggleLabel = document.getElementById('soundToggleLabel');
   const tocOpenBtn = document.getElementById('tocOpenBtn');
   const tocOpenLabel = document.getElementById('tocOpenLabel');
   const tocCloseBtn = document.getElementById('tocCloseBtn');
@@ -45,6 +49,8 @@
   let spreadMode = false;
   let isLightTheme = false;
   let currentLang = 'ka'; // 'ka' | 'en'
+  let soundEnabled = true;
+  let sharedAudioCtx = null;
   let isSealed = !!sealOverlay;
   let sealOpening = false;
 
@@ -186,24 +192,46 @@
       scroll: 'სქროლი',
       light: 'ნათელი',
       dark: 'მუქი',
+      soundOn: 'ხმა',
+      soundOff: 'უხმო',
       spread: 'გაშლა',
       contents: 'სარჩევი',
       tocTitle: 'Contents · სარჩევი',
       prev: '← წინა',
       next: 'შემდეგი →',
-      restart: 'თავიდან დათვალიერება'
+      restart: 'თავიდან დათვალიერება',
+      regHeading: 'პროგრამაზე რეგისტრაცია',
+      regNamePh: 'სახელი და გვარი',
+      regPhonePh: 'ტელეფონის ნომერი (მაგ: 599 12 34 56)',
+      regSubmit: 'რეგისტრაცია',
+      regSending: 'იგზავნება...',
+      regErrName: 'გთხოვთ მიუთითოთ სახელი და გვარი.',
+      regErrPhone: 'გთხოვთ მიუთითოთ სწორი ტელეფონის ნომერი.',
+      regSuccessTitle: 'წარმატებით დარეგისტრირდით!',
+      regSuccessSub: 'მადლობა ინტერესისთვის — ჩვენი გუნდი მალე დაგიკავშირდებათ.'
     },
     en: {
       booklet: 'Booklet',
       scroll: 'Scroll',
       light: 'Light',
       dark: 'Dark',
+      soundOn: 'Sound',
+      soundOff: 'Muted',
       spread: 'Spread',
       contents: 'Contents',
       tocTitle: 'Contents',
       prev: '← Prev',
       next: 'Next →',
-      restart: 'Read Again'
+      restart: 'Read Again',
+      regHeading: 'Program Registration',
+      regNamePh: 'Full Name',
+      regPhonePh: 'Phone Number (e.g. 599 12 34 56)',
+      regSubmit: 'Register',
+      regSending: 'Submitting...',
+      regErrName: 'Please enter your full name.',
+      regErrPhone: 'Please enter a valid phone number.',
+      regSuccessTitle: 'Successfully Registered!',
+      regSuccessSub: 'Thank you for your interest — our team will contact you shortly.'
     }
   };
 
@@ -241,7 +269,59 @@
   try {
     if (localStorage.getItem('metaphora_theme') === 'light') isLightTheme = true;
     if (localStorage.getItem('metaphora_lang') === 'en') currentLang = 'en';
+    if (localStorage.getItem('metaphora_sound') === 'off') soundEnabled = false;
   } catch (_) {}
+
+  function getAudioCtx() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+    if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+    return sharedAudioCtx;
+  }
+
+  function updateSoundButtonText() {
+    const t = UI_TEXT[currentLang];
+    if (soundIconOn && soundIconOff && soundToggleLabel) {
+      soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+      soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+      soundToggleLabel.textContent = soundEnabled ? t.soundOn : t.soundOff;
+    }
+    if (soundToggleBtn) {
+      soundToggleBtn.classList.toggle('active', soundEnabled);
+    }
+  }
+
+  let lastClickMs = 0;
+  function playTypeClick() {
+    if (!soundEnabled || isSealed) return;
+    const now = performance.now();
+    if (now - lastClickMs < 42) return;
+    lastClickMs = now;
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx || ctx.state !== 'running') return;
+      const t = ctx.currentTime;
+      const len = Math.floor(ctx.sampleRate * 0.008);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1900 + Math.random() * 500, t);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.045, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.008);
+      src.connect(bp);
+      bp.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(t);
+    } catch (_) {}
+  }
 
   /* ========================================================================
      Live Typewriter Reveal Engine (HTML-Safe, Click-to-Complete)
@@ -398,6 +478,7 @@
           built += tokens[tPos++].val;
         }
         el.innerHTML = built;
+        if (lastChar && lastChar.trim()) playTypeClick();
 
         if (tPos < tokens.length) {
           let delay = baseSpeed;
@@ -475,7 +556,21 @@
     if (envHint) envHint.textContent = currentLang === 'en' ? 'Tap the seal to open' : 'დააჭირეთ ბეჭედს გასახსნელად';
     if (envFlyerKa) envFlyerKa.textContent = currentLang === 'en' ? 'Executive Edition · Tbilisi' : 'ლიდერობის ადამიანური განზომილება';
 
+    const regHeading = document.getElementById('regHeading');
+    const regName = document.getElementById('regName');
+    const regPhone = document.getElementById('regPhone');
+    const regSubmitBtn = document.getElementById('regSubmitBtn');
+    const regSuccessTitle = document.getElementById('regSuccessTitle');
+    const regSuccessSub = document.getElementById('regSuccessSub');
+    if (regHeading) regHeading.textContent = t.regHeading;
+    if (regName) regName.placeholder = t.regNamePh;
+    if (regPhone) regPhone.placeholder = t.regPhonePh;
+    if (regSubmitBtn && !regSubmitBtn.disabled) regSubmitBtn.textContent = t.regSubmit;
+    if (regSuccessTitle) regSuccessTitle.textContent = t.regSuccessTitle;
+    if (regSuccessSub) regSuccessSub.textContent = t.regSuccessSub;
+
     updateThemeButtonText();
+    updateSoundButtonText();
 
     try {
       localStorage.setItem('metaphora_lang', currentLang);
@@ -689,6 +784,17 @@
     });
   }
 
+  if (soundToggleBtn) {
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) getAudioCtx();
+      updateSoundButtonText();
+      try {
+        localStorage.setItem('metaphora_sound', soundEnabled ? 'on' : 'off');
+      } catch (_) {}
+    });
+  }
+
   tocOpenBtn.addEventListener('click', openTOC);
   tocCloseBtn.addEventListener('click', closeTOC);
   tocBackdrop.addEventListener('click', closeTOC);
@@ -697,11 +803,12 @@
 
   /* Keyboard Navigation */
   document.addEventListener('keydown', (e) => {
+    if (e.target && e.target.closest('input, textarea, select')) return;
     if (e.key === 'Escape') {
       closeTOC();
       return;
     }
-    if (mode !== 'booklet') return;
+    if (isSealed || mode !== 'booklet') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       nextPage();
@@ -742,10 +849,10 @@
      Wax-Seal Envelope Opening Sequence
      ======================================================================== */
   function playWaxCrackSound() {
+    if (!soundEnabled) return;
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      const ctx = getAudioCtx();
+      if (!ctx) return;
       const t = ctx.currentTime;
 
       // Crisp short wax snap
@@ -834,6 +941,152 @@
   }
   if (envelopeStage) {
     envelopeStage.addEventListener('click', triggerSealOpen);
+  }
+
+  /* ========================================================================
+     Confetti Celebration & IDC Group Registration Form
+     ======================================================================== */
+  function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const colors = ['#E4C98B', '#C9A65E', '#F3EEE4', '#8C6E34', '#FFFFFF', '#D9A74A', '#2B4C7E'];
+    const pieces = Array.from({ length: 140 }, () => {
+      const angle = (Math.random() * Math.PI) - Math.PI; // upward fan
+      const speed = 5 + Math.random() * 11;
+      return {
+        x: w * (0.25 + Math.random() * 0.5),
+        y: h * 0.62,
+        vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 4,
+        vy: Math.sin(angle) * speed - 3,
+        size: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.24,
+        shape: Math.random() > 0.35 ? 'rect' : 'circle',
+        alpha: 1
+      };
+    });
+
+    let frame = 0;
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      let alive = 0;
+      pieces.forEach((p) => {
+        p.vy += 0.22; // gravity
+        p.vx *= 0.992;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (frame > 95) p.alpha -= 0.018;
+        if (p.alpha > 0 && p.y < h + 40) {
+          alive++;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      });
+      frame++;
+      if (alive > 0 && frame < 220) {
+        requestAnimationFrame(step);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  const regForm = document.getElementById('regForm');
+  const regNameInput = document.getElementById('regName');
+  const regPhoneInput = document.getElementById('regPhone');
+  const regErrorEl = document.getElementById('regError');
+  const regSubmitBtn = document.getElementById('regSubmitBtn');
+  const regSuccessEl = document.getElementById('regSuccess');
+
+  if (regForm) {
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = UI_TEXT[currentLang];
+      const fullName = regNameInput ? regNameInput.value.trim() : '';
+      const rawPhone = regPhoneInput ? regPhoneInput.value.trim() : '';
+
+      if (regErrorEl) {
+        regErrorEl.textContent = '';
+        regErrorEl.classList.remove('show');
+      }
+
+      if (fullName.length < 2) {
+        if (regErrorEl) {
+          regErrorEl.textContent = t.regErrName;
+          regErrorEl.classList.add('show');
+        }
+        if (regNameInput) regNameInput.focus();
+        return;
+      }
+
+      let cleanPhone = rawPhone.replace(/[\s\-()+]/g, '');
+      if (cleanPhone.startsWith('995') && cleanPhone.length === 12) {
+        cleanPhone = cleanPhone.slice(3);
+      }
+      if (!/^\d{6,15}$/.test(cleanPhone)) {
+        if (regErrorEl) {
+          regErrorEl.textContent = t.regErrPhone;
+          regErrorEl.classList.add('show');
+        }
+        if (regPhoneInput) regPhoneInput.focus();
+        return;
+      }
+
+      const formattedPhone = /^5\d{8}$/.test(cleanPhone) ? `+995 ${cleanPhone}` : rawPhone;
+
+      if (regSubmitBtn) {
+        regSubmitBtn.disabled = true;
+        regSubmitBtn.textContent = t.regSending;
+      }
+
+      const eventId = 'lead.' + Date.now() + '.' + Math.random().toString(36).slice(2);
+      try {
+        await fetch('https://meticulous-oyster.pikapod.net/webhook/registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName,
+            dob: '—',
+            phone: formattedPhone,
+            course: 'The Human Side of Leadership — Metaphora (ვირტუალური ბუკლეტი)',
+            type: 'registration',
+            timestamp: new Date().toISOString(),
+            event_id: eventId,
+            event_source_url: window.location.href
+          })
+        });
+      } catch (err) {
+        console.error('Registration webhook error:', err);
+      }
+
+      regForm.style.display = 'none';
+      if (regSuccessEl) regSuccessEl.style.display = 'block';
+      launchConfetti();
+    });
   }
 
   /* Restore page from hash if present */

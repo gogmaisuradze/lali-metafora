@@ -1798,18 +1798,21 @@ body.is-sealed {
 }
 
 body.is-sealed .topbar,
+body.is-sealed .vertical-menu,
 body.is-sealed .bottombar,
 body.is-sealed .side-arrow,
 body.is-sealed .stage {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
 .topbar,
+.vertical-menu,
 .bottombar,
 .side-arrow,
 .stage {
-  transition: opacity 0.65s var(--ease-editorial);
+  transition: opacity 0.65s var(--ease-editorial), visibility 0.65s ease;
 }
 
 .seal-overlay {
@@ -2289,6 +2292,246 @@ body.theme-light .env-flyer-motto {
 }
 
 /* ==========================================================================
+   Vertical Menu directly under METAPHORA + Registration Card + Confetti
+   ========================================================================== */
+.vertical-menu {
+  position: fixed;
+  top: calc(var(--topbar-h) + 14px);
+  left: 20px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vmenu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  min-width: 108px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 166, 94, 0.24);
+  background: rgba(11, 22, 38, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--cream-soft);
+  font-family: var(--font-ka-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-editorial);
+}
+
+.vmenu-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  background: rgba(201, 166, 94, 0.14);
+  transform: translateX(2px);
+}
+
+.vmenu-btn.active {
+  border-color: var(--gold);
+  background: rgba(201, 166, 94, 0.16);
+  color: var(--gold-light);
+}
+
+.vmenu-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  flex-shrink: 0;
+}
+
+body.theme-light .vmenu-btn {
+  background: rgba(250, 246, 238, 0.92);
+  border-color: rgba(140, 102, 29, 0.3);
+  color: #162233;
+  box-shadow: 0 4px 14px rgba(13, 27, 46, 0.08);
+}
+
+body.theme-light .vmenu-btn:hover,
+body.theme-light .vmenu-btn.active {
+  border-color: #8C661D;
+  background: rgba(140, 102, 29, 0.14);
+  color: #63440D;
+}
+
+/* Registration Card on Page 15 */
+.backcover-content {
+  gap: 12px;
+  padding: 8% 10%;
+}
+
+.reg-card {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 12px;
+  padding: 18px 20px 20px;
+  border-radius: 6px;
+  background: rgba(18, 34, 56, 0.62);
+  border: 1px solid var(--gold-line);
+  border-top: 2px solid var(--gold);
+  text-align: center;
+}
+
+body.theme-light .reg-card {
+  background: rgba(242, 235, 224, 0.86);
+  border-color: rgba(140, 102, 29, 0.28);
+  border-top-color: #8C661D;
+}
+
+.reg-heading {
+  font-family: var(--font-ka-serif);
+  font-size: 14px;
+  color: var(--gold-light);
+  margin-bottom: 13px;
+  letter-spacing: 0.03em;
+}
+
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.reg-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 166, 94, 0.28);
+  background: rgba(8, 17, 30, 0.72);
+  color: var(--cream);
+  font-family: var(--font-ka-sans);
+  font-size: 12.2px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.reg-input::placeholder {
+  color: var(--muted);
+}
+
+.reg-input:focus {
+  border-color: var(--gold);
+  background: rgba(8, 17, 30, 0.92);
+}
+
+body.theme-light .reg-input {
+  background: #FAF6EE;
+  border-color: rgba(140, 102, 29, 0.34);
+  color: #070F1A;
+}
+
+body.theme-light .reg-input:focus {
+  border-color: #8C661D;
+  background: #FFFFFF;
+}
+
+.reg-error {
+  min-height: 14px;
+  font-size: 11px;
+  color: #E88B8B;
+  text-align: left;
+  display: none;
+}
+
+.reg-error.show {
+  display: block;
+}
+
+body.theme-light .reg-error {
+  color: #B91C1C;
+}
+
+.reg-submit {
+  width: 100%;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.reg-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.reg-success {
+  padding: 10px 4px 4px;
+  animation: pageReveal 0.45s var(--ease-editorial) both;
+}
+
+.reg-success-icon {
+  font-size: 24px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.reg-success-title {
+  font-family: var(--font-ka-serif);
+  font-size: 16px;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+
+.reg-success-sub {
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: var(--cream-soft);
+}
+
+.reg-restart-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-ka-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  padding: 6px 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.reg-restart-link:hover {
+  color: var(--gold-light);
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 600;
+}
+
+@media (max-width: 820px) {
+  .vertical-menu {
+    top: calc(var(--topbar-h) + 8px);
+    left: 10px;
+    gap: 5px;
+  }
+
+  .vmenu-btn {
+    height: 30px;
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 10.5px;
+    gap: 5px;
+  }
+
+  .vmenu-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* ==========================================================================
    Print / Save as PDF (Exact A4 Portrait 14 Pages)
    ========================================================================== */
 @media print {
@@ -2303,7 +2546,7 @@ body.theme-light .env-flyer-motto {
     print-color-adjust: exact !important;
   }
 
-  .topbar, .bottombar, .side-arrow, .toc-drawer, .toc-backdrop, .backcover-actions, .seal-overlay {
+  .topbar, .vertical-menu, .bottombar, .side-arrow, .toc-drawer, .toc-backdrop, .backcover-actions, .seal-overlay, .confetti-canvas {
     display: none !important;
   }
 
