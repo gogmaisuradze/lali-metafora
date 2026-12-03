@@ -784,7 +784,7 @@ body.mode-scroll .bottombar {
 
 .cover-title-en {
   font-family: var(--font-en-serif);
-  font-size: clamp(36px, 6.2vw, 54px);
+  font-size: clamp(32px, 5.4vw, 48px);
   font-weight: 400;
   line-height: 1.04;
   color: var(--cream);
@@ -935,12 +935,20 @@ body.mode-scroll .bottombar {
    Page 04 & 05 — Lists
    ========================================================================== */
 .section-title-en {
-  font-size: clamp(24px, 3.8vw, 33px);
+  font-size: clamp(23px, 3.6vw, 31px);
+  margin-bottom: 10px;
+}
+
+.section-sub-ka {
+  font-family: var(--font-ka-serif);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--gold-light);
   margin-bottom: 14px;
 }
 
 .section-intro {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .sub-kicker {
@@ -1113,8 +1121,8 @@ body.mode-scroll .bottombar {
 .components-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-top: 24px;
+  gap: 14px;
+  margin-top: 16px;
   flex: 1;
   align-content: start;
 }
@@ -1123,25 +1131,33 @@ body.mode-scroll .bottombar {
   background: rgba(18, 34, 56, 0.72);
   border: 1px solid rgba(201, 166, 94, 0.18);
   border-top: 2px solid var(--gold);
-  padding: 20px 18px 22px;
+  padding: 15px 15px 17px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  min-height: 175px;
+  gap: 8px;
+  min-height: 155px;
 }
 
 .comp-en {
-  font-size: 9.5px;
-  letter-spacing: 0.2em;
+  font-size: 9px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-light);
-  line-height: 1.5;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.comp-sub-ka {
+  font-family: var(--font-ka-serif);
+  font-size: 12.2px;
+  line-height: 1.35;
+  color: var(--cream);
   font-weight: 500;
 }
 
 .comp-ka {
-  font-size: 12.2px;
-  line-height: 1.65;
+  font-size: 11.4px;
+  line-height: 1.56;
   color: var(--cream-soft);
   font-weight: 300;
 }
@@ -1371,44 +1387,60 @@ body.mode-scroll .bottombar {
   position: relative;
   z-index: 3;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  padding: 9.5% 10% 8.5%;
+  padding: 6.5% 8.5% 5.5%;
+  gap: 8px;
+}
+
+.reflection-sub-ka {
+  font-family: var(--font-ka-serif);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--gold-light);
+  margin-top: 6px;
 }
 
 .reflection-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  max-width: 420px;
+  gap: 9px;
+  max-width: 435px;
 }
 
 .reflection-q {
   font-family: var(--font-ka-serif);
   font-style: italic;
-  font-size: 15px;
-  line-height: 1.62;
+  font-size: 13px;
+  line-height: 1.48;
   color: var(--gold-light);
 }
 
 .reflection-motto {
   font-family: var(--font-en-serif);
-  font-size: clamp(30px, 5vw, 42px);
-  line-height: 1.08;
+  font-size: clamp(24px, 4.2vw, 33px);
+  line-height: 1.06;
   color: var(--cream);
-  margin: 8px 0;
+  margin: 4px 0;
 }
 
 .reflection-closing {
-  font-size: 11.8px;
-  line-height: 1.7;
-  color: rgba(243, 238, 228, 0.85);
-  max-width: 400px;
+  font-size: 10.8px;
+  line-height: 1.55;
+  color: rgba(243, 238, 228, 0.88);
+  max-width: 430px;
   font-weight: 300;
+}
+
+.reflection-closing strong {
+  color: var(--gold-light);
+  font-weight: 500;
 }
 
 /* ==========================================================================
@@ -1791,7 +1823,7 @@ body.theme-light .gold-cta:hover {
 }
 
 /* ==========================================================================
-   Luxury Wax-Seal Envelope Opening Animation
+   Luxury Wax-Seal Envelope Opening Animation (3-Shard Shatter + Flyer Rise)
    ========================================================================== */
 body.is-sealed {
   overflow: hidden;
@@ -1824,10 +1856,10 @@ body.is-sealed .stage {
   justify-content: center;
   padding: 24px 16px;
   background:
-    radial-gradient(ellipse 75% 55% at 50% 42%, rgba(22, 42, 72, 0.42), transparent 72%),
-    radial-gradient(ellipse 50% 40% at 50% 70%, rgba(201, 166, 94, 0.1), transparent 70%),
+    radial-gradient(ellipse 75% 55% at 50% 44%, rgba(22, 42, 72, 0.46), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 50% 68%, rgba(201, 166, 94, 0.12), transparent 70%),
     #050B14;
-  transition: opacity 0.65s var(--ease-editorial), visibility 0.65s ease;
+  transition: opacity 0.58s var(--ease-editorial), visibility 0.58s ease;
 }
 
 .seal-overlay.is-hidden {
@@ -1840,9 +1872,9 @@ body.is-sealed .stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 30px;
   width: 100%;
-  max-width: 390px;
+  max-width: 420px;
 }
 
 .env-kicker {
@@ -1852,73 +1884,152 @@ body.is-sealed .stage {
   text-transform: uppercase;
   color: var(--gold-light);
   opacity: 0.9;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.42s ease, transform 0.42s ease;
 }
 
+.envelope-scene.state-flap-open .env-kicker,
 .envelope-scene.state-rising .env-kicker,
-.envelope-scene.state-rising .env-hint {
+.envelope-scene.state-expand .env-kicker,
+.envelope-scene.state-rising .env-hint,
+.envelope-scene.state-expand .env-hint {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 }
 
 .envelope-stage {
   position: relative;
-  width: min(350px, 88vw);
-  aspect-ratio: 350 / 236;
-  perspective: 1200px;
+  width: min(360px, 88vw);
+  aspect-ratio: 360 / 244;
+  perspective: 1400px;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.65));
-  transition: transform 0.7s var(--ease-editorial), opacity 0.55s ease;
+  filter: drop-shadow(0 32px 60px rgba(0, 0, 0, 0.72));
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.envelope-scene.state-reveal .envelope-stage {
-  transform: translateY(42px) scale(0.95);
-  opacity: 0;
+/* Gently lower the envelope stage as the flyer rises so both stay framed */
+.envelope-scene.state-rising .envelope-stage {
+  transform: translateY(72px);
 }
 
-/* Envelope Back Wall */
+.envelope-scene.state-expand .envelope-stage {
+  transform: translateY(105px);
+}
+
+/* Envelope Back Wall + Gold Foil Inner Lining */
 .env-back {
   position: absolute;
   inset: 0;
   border-radius: 6px;
   background: linear-gradient(160deg, #0E1C30 0%, #08111E 100%);
   border: 1px solid rgba(201, 166, 94, 0.28);
+  overflow: hidden;
   z-index: 1;
+  transition: transform 0.75s var(--ease-editorial), opacity 0.55s ease;
 }
 
-/* Rising Flyer Card tucked inside the envelope */
+.env-inner-foil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 15%, rgba(228, 201, 139, 0.22), transparent 65%),
+    repeating-linear-gradient(135deg, rgba(201, 166, 94, 0.04) 0 2px, transparent 2px 6px);
+  opacity: 0.9;
+}
+
+/* Rising Full-Art Flyer Card inside the Envelope */
 .env-flyer {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 8%;
-  height: 86%;
+  left: 7%;
+  right: 7%;
+  top: 7%;
+  height: 88%;
   z-index: 2;
   border-radius: 4px;
-  background: linear-gradient(170deg, #112238 0%, #0B1626 100%);
-  border: 1px solid rgba(201, 166, 94, 0.46);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  background: #060D17;
+  border: 1px solid rgba(201, 166, 94, 0.48);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: 18px 16px;
-  transform: translateY(8px) scale(0.96);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+  transform: translateY(10px) scale(0.95);
+  transition:
+    transform 0.92s cubic-bezier(0.2, 0.95, 0.3, 1),
+    box-shadow 0.8s ease,
+    border-color 0.6s ease,
+    opacity 0.55s ease;
 }
 
+/* Stage 3: Flyer slides out UPWARD past the top rim while bottom remains behind pocket */
 .envelope-scene.state-rising .env-flyer {
-  z-index: 6;
-  transform: translateY(-130px) scale(1.07);
-  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(228, 201, 139, 0.4);
+  z-index: 3;
+  transform: translateY(-185px) scale(1.03);
+  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(228, 201, 139, 0.45);
 }
 
-.envelope-scene.state-reveal .env-flyer {
-  z-index: 6;
-  transform: translateY(-170px) scale(1.18);
+/* Stage 4: Flyer clears the envelope completely & expands toward Page 01 scale */
+.envelope-scene.state-expand .env-flyer {
+  z-index: 8;
+  transform: translateY(-115px) scale(1.42);
+  box-shadow: 0 42px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(228, 201, 139, 0.55);
+}
+
+/* Envelope body drops & fades away while flyer holds center stage */
+.envelope-scene.state-expand .env-back,
+.envelope-scene.state-expand .env-front,
+.envelope-scene.state-expand .env-flap-wrap {
+  transform: translateY(85px) scale(0.94);
+  opacity: 0;
+}
+
+.env-flyer-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.env-flyer-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 13, 23, 0.74) 0%,
+    rgba(6, 13, 23, 0.36) 44%,
+    rgba(6, 13, 23, 0.88) 100%
+  );
+}
+
+.env-flyer-frame {
+  position: absolute;
+  inset: 8px;
+  border: 0.5px solid rgba(201, 166, 94, 0.32);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .env-flyer-inner {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   text-align: center;
+  padding: 18px 16px 16px;
+}
+
+.env-flyer-kicker {
+  font-size: 7.5px;
+  letter-spacing: 0.36em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.env-flyer-mid {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1930,44 +2041,52 @@ body.is-sealed .stage {
   height: 6px;
   background: var(--gold);
   transform: rotate(45deg);
-}
-
-.env-flyer-kicker {
-  font-size: 8px;
-  letter-spacing: 0.32em;
-  color: var(--gold-light);
-  text-transform: uppercase;
+  box-shadow: 0 0 12px rgba(201, 166, 94, 0.65);
 }
 
 .env-flyer-title {
   font-family: var(--font-en-serif);
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.05;
   color: #F3EEE4;
 }
 
 .env-flyer-ka {
   font-family: var(--font-ka-serif);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--gold-light);
 }
 
+.env-flyer-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
 .env-flyer-rule {
-  width: 64px;
+  width: 66px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  margin: 2px 0;
 }
 
 .env-flyer-motto {
   font-family: var(--font-en-serif);
   font-style: italic;
-  font-size: 12px;
-  color: rgba(243, 238, 228, 0.8);
+  font-size: 11px;
+  color: rgba(243, 238, 228, 0.85);
 }
 
-/* Front Pocket Folds (Covers the bottom of the rising flyer) */
+.env-flyer-type {
+  font-size: 6.8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Front Pocket Folds */
 .env-front {
   position: absolute;
   inset: 0;
@@ -1975,6 +2094,7 @@ body.is-sealed .stage {
   border-radius: 6px;
   overflow: hidden;
   pointer-events: none;
+  transition: transform 0.75s var(--ease-editorial), opacity 0.55s ease;
 }
 
 .env-fold-left {
@@ -1994,15 +2114,15 @@ body.is-sealed .stage {
 .env-fold-bottom {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #162A44 0%, #0E1B2E 100%);
-  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-  filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.45));
+  background: linear-gradient(180deg, #172C47 0%, #0E1B2E 100%);
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  filter: drop-shadow(0 -7px 14px rgba(0, 0, 0, 0.48));
 }
 
 .env-front-seam {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(201, 166, 94, 0.3);
+  border: 1px solid rgba(201, 166, 94, 0.32);
   border-radius: 6px;
 }
 
@@ -2013,9 +2133,11 @@ body.is-sealed .stage {
   z-index: 5;
   pointer-events: none;
   transform-style: preserve-3d;
+  transition: transform 0.75s var(--ease-editorial), opacity 0.55s ease;
 }
 
-.envelope-scene.state-rising .env-flap-wrap {
+.envelope-scene.state-rising .env-flap-wrap,
+.envelope-scene.state-expand .env-flap-wrap {
   z-index: 1;
 }
 
@@ -2032,7 +2154,7 @@ body.is-sealed .stage {
 
 .envelope-scene.state-flap-open .env-flap,
 .envelope-scene.state-rising .env-flap,
-.envelope-scene.state-reveal .env-flap {
+.envelope-scene.state-expand .env-flap {
   transform: rotateX(-178deg);
 }
 
@@ -2045,23 +2167,24 @@ body.is-sealed .stage {
 }
 
 .env-flap-outer {
-  background: linear-gradient(180deg, #1A304D 0%, #112136 85%, #0C1829 100%);
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  background: linear-gradient(180deg, #1B3352 0%, #112136 85%, #0C1829 100%);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.58));
 }
 
 .env-flap-inner {
   transform: rotateX(180deg);
-  background: linear-gradient(180deg, #223C5E 0%, #152840 100%);
+  background: linear-gradient(180deg, #D2AE62 0%, #8C6E34 65%, #5C451C 100%);
+  box-shadow: inset 0 0 22px rgba(255, 240, 200, 0.28);
 }
 
-/* Sculpted 3D Wax Seal Button (Splits into 2 jagged halves on tap!) */
+/* Sculpted 3D Wax Seal Button — 3 Irregular Shards + Stress Crack + Shockwave */
 .wax-seal-btn {
   position: absolute;
   top: 56%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 82px;
-  height: 82px;
+  width: 88px;
+  height: 88px;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -2069,124 +2192,190 @@ body.is-sealed .stage {
   padding: 0;
   outline: none;
   -webkit-tap-highlight-color: transparent;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wax-seal-btn:hover .seal-rim {
   filter: brightness(1.08);
 }
 
-.wax-seal-btn:active {
-  transform: translate(-50%, -50%) scale(0.94);
+.envelope-scene.state-press .wax-seal-btn {
+  transform: translate(-50%, -50%) scale(0.92);
 }
 
 .seal-glow {
   position: absolute;
-  inset: -12px;
+  inset: -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 166, 94, 0.42) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(201, 166, 94, 0.46) 0%, transparent 70%);
   animation: sealPulse 2.6s ease-in-out infinite;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 @keyframes sealPulse {
   0%, 100% { transform: scale(0.92); opacity: 0.55; }
-  50% { transform: scale(1.1); opacity: 0.95; }
+  50% { transform: scale(1.12); opacity: 0.96; }
 }
 
-.seal-half {
+.seal-shockwave {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid #F6E0A6;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-scene.state-cracking .seal-shockwave {
+  animation: shockwaveExpand 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shockwaveExpand {
+  0%   { transform: scale(0.75); opacity: 0.95; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* 3 Irregular Fractured Wax Shards */
+.seal-shard {
   position: absolute;
   inset: 0;
-  transition: transform 0.52s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.48s ease;
+  transition:
+    transform 0.68s cubic-bezier(0.2, 0.85, 0.28, 1),
+    opacity 0.55s ease;
 }
 
-/* Organic jagged crack down the middle of the wax seal */
-.seal-left {
-  clip-path: polygon(0 0, 53% 0, 47% 24%, 55% 48%, 45% 74%, 51% 100%, 0 100%);
+.seal-shard-tl {
+  clip-path: polygon(0 0, 52% 0, 46% 24%, 56% 44%, 44% 57%, 0 64%);
 }
 
-.seal-right {
-  clip-path: polygon(53% 0, 100% 0, 100% 100%, 51% 100%, 45% 74%, 55% 48%, 47% 24%);
+.seal-shard-tr {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 49% 100%, 54% 78%, 44% 57%, 56% 44%, 46% 24%);
+}
+
+.seal-shard-bl {
+  clip-path: polygon(0 64%, 44% 57%, 54% 78%, 49% 100%, 0 100%);
 }
 
 .seal-rim {
   position: absolute;
   inset: 2px;
-  border-radius: 50% 47% 52% 48% / 48% 52% 47% 51%;
+  border-radius: 51% 48% 53% 47% / 47% 52% 48% 52%;
   background:
-    radial-gradient(circle at 32% 28%, #F5DFAA 0%, #D4AE5E 34%, #A27C32 72%, #6E5019 100%);
+    radial-gradient(circle at 32% 26%, #F8E5B4 0%, #D9B363 32%, #A67E33 70%, #6A4D18 100%);
   box-shadow:
-    inset 0 2px 4px rgba(255, 232, 210, 0.5),
-    inset 0 -4px 8px rgba(68, 24, 5, 0.65),
-    0 10px 22px rgba(0, 0, 0, 0.6);
+    inset 0 2px 5px rgba(255, 240, 210, 0.58),
+    inset 0 -5px 9px rgba(62, 40, 8, 0.72),
+    0 12px 24px rgba(0, 0, 0, 0.65);
   display: grid;
   place-items: center;
 }
 
 .seal-ring {
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 224, 194, 0.45);
-  box-shadow: inset 0 2px 5px rgba(72, 25, 6, 0.55), 0 1px 2px rgba(255, 224, 194, 0.3);
+  border: 1.5px solid rgba(255, 236, 198, 0.52);
+  box-shadow: inset 0 2px 5px rgba(72, 46, 8, 0.55), 0 1px 2px rgba(255, 236, 198, 0.34);
   display: grid;
   place-items: center;
 }
 
 .seal-monogram {
   font-family: var(--font-en-serif);
-  font-size: 31px;
+  font-size: 33px;
   font-weight: 600;
-  color: #FFF2D2;
-  text-shadow: 0 1px 2px rgba(74, 24, 4, 0.8), 0 -1px 0 rgba(255, 235, 215, 0.35);
+  color: #FFF4D8;
+  text-shadow: 0 1px 2px rgba(68, 42, 6, 0.85), 0 -1px 0 rgba(255, 244, 218, 0.4);
   line-height: 1;
   transform: translateY(-1px);
 }
 
-.seal-crack-line {
+/* Glowing SVG Stress Crack Lines */
+.seal-crack-svg {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 50%;
-  width: 2px;
-  transform: translateX(-50%) scaleY(0);
-  background: linear-gradient(180deg, transparent, #FFF1DF, transparent);
-  opacity: 0;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
   pointer-events: none;
+  z-index: 4;
 }
 
-/* Cracking & Splitting Animation */
+.crack-path,
+.crack-branch {
+  fill: none;
+  stroke: #FFF4D4;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(255, 236, 175, 0.95));
+}
+
+.crack-branch {
+  stroke-width: 1.6;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+}
+
+.envelope-scene.state-press .crack-path,
+.envelope-scene.state-press .crack-branch,
+.envelope-scene.state-cracking .crack-path,
+.envelope-scene.state-cracking .crack-branch {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.14s ease-out, opacity 0.15s ease;
+}
+
+.envelope-scene.state-cracking .crack-path,
+.envelope-scene.state-cracking .crack-branch {
+  opacity: 0;
+  transition: opacity 0.25s ease 0.12s;
+}
+
+/* Hide pulse on crack */
+.envelope-scene.state-press .seal-glow,
 .envelope-scene.state-cracking .seal-glow,
 .envelope-scene.state-flap-open .seal-glow,
-.envelope-scene.state-rising .seal-glow {
+.envelope-scene.state-rising .seal-glow,
+.envelope-scene.state-expand .seal-glow {
   opacity: 0;
   animation: none;
 }
 
-.envelope-scene.state-cracking .seal-crack-line {
-  opacity: 1;
-  transform: translateX(-50%) scaleY(1);
-  transition: transform 0.16s ease-out, opacity 0.25s ease;
-}
-
-.envelope-scene.state-cracking .seal-left,
-.envelope-scene.state-flap-open .seal-left,
-.envelope-scene.state-rising .seal-left {
-  transform: translate(-26px, 14px) rotate(-26deg) scale(0.9);
+/* 3 Shards Fly Apart + Fall Down with Gravity */
+.envelope-scene.state-cracking .seal-shard-tl,
+.envelope-scene.state-flap-open .seal-shard-tl,
+.envelope-scene.state-rising .seal-shard-tl,
+.envelope-scene.state-expand .seal-shard-tl {
+  transform: translate(-38px, 16px) rotate(-32deg) scale(0.84);
   opacity: 0;
 }
 
-.envelope-scene.state-cracking .seal-right,
-.envelope-scene.state-flap-open .seal-right,
-.envelope-scene.state-rising .seal-right {
-  transform: translate(26px, 18px) rotate(28deg) scale(0.9);
+.envelope-scene.state-cracking .seal-shard-tr,
+.envelope-scene.state-flap-open .seal-shard-tr,
+.envelope-scene.state-rising .seal-shard-tr,
+.envelope-scene.state-expand .seal-shard-tr {
+  transform: translate(36px, 24px) rotate(34deg) scale(0.84);
   opacity: 0;
 }
 
-/* Shimmer particles on seal break */
+.envelope-scene.state-cracking .seal-shard-bl,
+.envelope-scene.state-flap-open .seal-shard-bl,
+.envelope-scene.state-rising .seal-shard-bl,
+.envelope-scene.state-expand .seal-shard-bl {
+  transform: translate(-18px, 52px) rotate(-48deg) scale(0.76);
+  opacity: 0;
+}
+
+/* 14 Micro Wax & Gold Crumbs with Gravity Arc */
 .seal-particles {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 6;
 }
 
 .seal-particles i {
@@ -2195,28 +2384,42 @@ body.is-sealed .stage {
   left: 50%;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: #E8CB88;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0);
 }
 
-.envelope-scene.state-cracking .seal-particles i {
-  animation: particleBurst 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.seal-particles i:nth-child(even) {
+  background: #B88B38;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
 }
 
-.seal-particles i:nth-child(1) { --tx: -52px; --ty: -34px; }
-.seal-particles i:nth-child(2) { --tx: 48px;  --ty: -38px; }
-.seal-particles i:nth-child(3) { --tx: -60px; --ty: 12px;  }
-.seal-particles i:nth-child(4) { --tx: 58px;  --ty: 16px;  }
-.seal-particles i:nth-child(5) { --tx: -30px; --ty: 48px;  }
-.seal-particles i:nth-child(6) { --tx: 32px;  --ty: 44px;  }
-.seal-particles i:nth-child(7) { --tx: -12px; --ty: -54px; }
-.seal-particles i:nth-child(8) { --tx: 16px;  --ty: 54px;  }
+.envelope-scene.state-cracking .seal-particles i {
+  animation: particleGravity 0.72s cubic-bezier(0.16, 0.85, 0.35, 1) forwards;
+}
 
-@keyframes particleBurst {
-  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.1); }
+.seal-particles i:nth-child(1)  { --tx: -56px; --ty: -28px; }
+.seal-particles i:nth-child(2)  { --tx: 52px;  --ty: -32px; }
+.seal-particles i:nth-child(3)  { --tx: -64px; --ty: 18px;  }
+.seal-particles i:nth-child(4)  { --tx: 62px;  --ty: 22px;  }
+.seal-particles i:nth-child(5)  { --tx: -34px; --ty: 62px;  }
+.seal-particles i:nth-child(6)  { --tx: 36px;  --ty: 58px;  }
+.seal-particles i:nth-child(7)  { --tx: -14px; --ty: -56px; }
+.seal-particles i:nth-child(8)  { --tx: 16px;  --ty: 68px;  }
+.seal-particles i:nth-child(9)  { --tx: -44px; --ty: -46px; }
+.seal-particles i:nth-child(10) { --tx: 44px;  --ty: -48px; }
+.seal-particles i:nth-child(11) { --tx: -24px; --ty: 44px;  }
+.seal-particles i:nth-child(12) { --tx: 26px;  --ty: 42px;  }
+.seal-particles i:nth-child(13) { --tx: 4px;   --ty: 72px;  }
+.seal-particles i:nth-child(14) { --tx: -8px;  --ty: -40px; }
+
+@keyframes particleGravity {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(0deg); }
+  55%  { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty) + 28px)) scale(0.15) rotate(140deg); }
 }
 
 .env-hint {
@@ -2271,7 +2474,7 @@ body.theme-light .env-flap-outer {
 }
 
 body.theme-light .env-flap-inner {
-  background: linear-gradient(180deg, #E8DFCE 0%, #DDD2BD 100%);
+  background: linear-gradient(180deg, #D5B36A 0%, #9E782C 100%);
 }
 
 body.theme-light .env-flyer {
@@ -2279,16 +2482,32 @@ body.theme-light .env-flyer {
   border-color: rgba(158, 120, 44, 0.42);
 }
 
+body.theme-light .env-flyer-bg {
+  opacity: 0.22;
+  filter: saturate(0.6) brightness(1.18);
+}
+
+body.theme-light .env-flyer-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 238, 0.88) 0%,
+    rgba(250, 246, 238, 0.62) 45%,
+    rgba(250, 246, 238, 0.88) 100%
+  );
+}
+
 body.theme-light .env-flyer-title {
   color: #0D1B2E;
 }
 
-body.theme-light .env-flyer-ka {
+body.theme-light .env-flyer-ka,
+body.theme-light .env-flyer-kicker,
+body.theme-light .env-flyer-type {
   color: #8A651E;
 }
 
 body.theme-light .env-flyer-motto {
-  color: #344256;
+  color: #26364D;
 }
 
 /* ==========================================================================

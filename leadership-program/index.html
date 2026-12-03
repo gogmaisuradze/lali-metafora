@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Human Side of Leadership — Metaphora | Executive Development Program</title>
+  <title>The Human Dimension of Leadership — Metaphora | Executive Development Program</title>
   <meta name="description" content="ლიდერობის ადამიანური განზომილება — საკუთარი თავის შეცნობიდან ადამიანებისა და ორგანიზაციების განვითარებამდე. Executive Development Program by Metaphora." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#08111E" />
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+Georgian:wght@300;400;500;600&family=Noto+Serif+Georgian:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261202c" />
+  <link rel="stylesheet" href="styles.css?v=20261203" />
 </head>
 <body class="mode-booklet is-sealed">
 
@@ -21,22 +21,32 @@
       <p class="env-kicker">Metaphora Presents</p>
 
       <div class="envelope-stage" id="envelopeStage">
-        <!-- Envelope Back Pocket -->
-        <div class="env-back"></div>
+        <!-- Envelope Back Wall + Luxury Gold Foil Inner Lining -->
+        <div class="env-back">
+          <div class="env-inner-foil"></div>
+        </div>
 
-        <!-- Rising Presentation Flyer Card inside the Envelope -->
+        <!-- Rising Full-Art Presentation Flyer Card tucked inside the Envelope -->
         <div class="env-flyer" id="envFlyer">
+          <img class="env-flyer-bg" src="assets/cover-horizon.jpg" alt="" aria-hidden="true" />
+          <div class="env-flyer-scrim" aria-hidden="true"></div>
+          <div class="env-flyer-frame" aria-hidden="true"></div>
           <div class="env-flyer-inner">
-            <span class="env-flyer-diamond"></span>
             <p class="env-flyer-kicker">METAPHORA PRESENTS</p>
-            <h2 class="env-flyer-title">The Human Side<br />of Leadership</h2>
-            <p class="env-flyer-ka" id="envFlyerKa">ლიდერობის ადამიანური განზომილება</p>
-            <div class="env-flyer-rule"></div>
-            <p class="env-flyer-motto">Leadership begins within.</p>
+            <div class="env-flyer-mid">
+              <span class="env-flyer-diamond"></span>
+              <h2 class="env-flyer-title">The Human<br />Dimension of<br />Leadership</h2>
+              <p class="env-flyer-ka" id="envFlyerKa">ლიდერობის ადამიანური განზომილება</p>
+            </div>
+            <div class="env-flyer-bottom">
+              <p class="env-flyer-motto">Leadership begins within.</p>
+              <div class="env-flyer-rule"></div>
+              <p class="env-flyer-type">Executive Development Program</p>
+            </div>
           </div>
         </div>
 
-        <!-- Envelope Front Pocket Folds (Left, Right, Bottom) -->
+        <!-- Envelope Front Pocket Folds (Left, Right, Bottom + Gold Edge Piping) -->
         <div class="env-front">
           <div class="env-fold-left"></div>
           <div class="env-fold-right"></div>
@@ -44,7 +54,7 @@
           <div class="env-front-seam"></div>
         </div>
 
-        <!-- Envelope Top Triangular Flap (Opens in 3D) -->
+        <!-- Envelope Top Triangular Flap (Opens in 3D to reveal gold silk lining) -->
         <div class="env-flap-wrap">
           <div class="env-flap">
             <div class="env-flap-face env-flap-outer"></div>
@@ -52,27 +62,40 @@
           </div>
         </div>
 
-        <!-- Sculpted 3D Wax Seal (Splits into 2 Halves on Tap!) -->
+        <!-- Sculpted 3D Wax Seal (Fractures with glowing stress crack & shatters into 3 shards + 14 crumbs!) -->
         <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="დააჭირეთ ბეჭედს გასახსნელად">
           <span class="seal-glow" aria-hidden="true"></span>
+          <span class="seal-shockwave" aria-hidden="true"></span>
           <span class="seal-particles" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </span>
-          <span class="seal-half seal-left" aria-hidden="true">
+          <span class="seal-shard seal-shard-tl" aria-hidden="true">
             <span class="seal-rim">
               <span class="seal-ring">
                 <span class="seal-monogram">M</span>
               </span>
             </span>
           </span>
-          <span class="seal-half seal-right" aria-hidden="true">
+          <span class="seal-shard seal-shard-tr" aria-hidden="true">
             <span class="seal-rim">
               <span class="seal-ring">
                 <span class="seal-monogram">M</span>
               </span>
             </span>
           </span>
-          <span class="seal-crack-line" aria-hidden="true"></span>
+          <span class="seal-shard seal-shard-bl" aria-hidden="true">
+            <span class="seal-rim">
+              <span class="seal-ring">
+                <span class="seal-monogram">M</span>
+              </span>
+            </span>
+          </span>
+          <svg class="seal-crack-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="crack-path" d="M51 3 L45 24 L56 44 L44 57 L54 78 L49 97" />
+            <path class="crack-branch" d="M56 44 L78 52 L93 48" />
+            <path class="crack-branch" d="M44 57 L22 65 L9 74" />
+          </svg>
         </button>
       </div>
 
@@ -86,10 +109,15 @@
       <span class="brand-diamond" aria-hidden="true"></span>
       <span class="brand-name">Metaphora</span>
       <span class="brand-sep" aria-hidden="true">/</span>
-      <span class="brand-sub">The Human Side of Leadership</span>
+      <span class="brand-sub">The Human Dimension of Leadership</span>
     </button>
 
     <div class="topbar-actions">
+      <button id="replaySealBtn" class="chrome-btn" type="button" title="ბეჭდის გახსნის გამეორება" aria-label="ბეჭდის გამეორება">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+        <span class="hide-sm">ბეჭედი</span>
+      </button>
+
       <button id="spreadToggleBtn" class="chrome-btn spread-only" type="button" title="ორგვერდიანი გაშლა">
         <svg viewBox="0 0 24 24"><path d="M2 5h9v14H2zM13 5h9v14h-9z"/></svg>
         <span id="spreadToggleLabel" class="hide-sm">გაშლა</span>
@@ -153,7 +181,7 @@
       <!-- ===============================================================
            PAGE 01 — COVER
            =============================================================== -->
-      <section class="page page-cover" data-page="1" data-title-ka="ყდა" data-title-en="The Human Side of Leadership">
+      <section class="page page-cover" data-page="1" data-title-ka="ყდა" data-title-en="The Human Dimension of Leadership">
         <img class="page-bg-img" src="assets/cover-horizon.jpg" alt="" aria-hidden="true" />
         <div class="cover-scrim" aria-hidden="true"></div>
         <div class="cover-content">
@@ -161,7 +189,7 @@
 
           <div class="cover-hero">
             <span class="cover-diamond" aria-hidden="true"></span>
-            <h1 class="cover-title-en">The Human<br />Side of<br />Leadership</h1>
+            <h1 class="cover-title-en">The Human<br />Dimension of<br />Leadership</h1>
             <p class="cover-title-ka" data-i18n="p1.sub_title">ლიდერობის ადამიანური განზომილება</p>
             <p class="cover-subtitle" data-i18n="p1.subtitle">
               საკუთარი თავის შეცნობიდან<br />
@@ -188,7 +216,7 @@
             <span class="eyebrow-label" data-i18n="p2.eyebrow">პროგრამის კონცეფცია</span>
           </div>
 
-          <h2 class="display-ka p02-title" data-i18n="p2.title">ლიდერობა<br />იწყება შიგნიდან.</h2>
+          <h2 class="display-ka p02-title" data-i18n="p2.title">ლიდერობა იწყება შენი<br />შინაგანი ღერძიდან.</h2>
 
           <p class="lead-ka p02-lead" data-i18n="p2.lead">
             ლიდერობა გაცილებით მეტია, ვიდრე თანამდებობა, სტატუსი ან გადაწყვეტილებების მიღების უფლება.
@@ -202,7 +230,7 @@
               სწორედ ეს შინაგანი სამყარო განსაზღვრავს, როგორ იღებს ლიდერი გადაწყვეტილებებს, როგორ ურთიერთობს ადამიანებთან, როგორ რეაგირებს კრიზისზე და რა გარემოს ქმნის გარშემომყოფებისთვის.
             </p>
             <p class="body-ka" data-i18n="p2.b3">
-              <strong>THE HUMAN SIDE OF LEADERSHIP</strong> არის ინტენსიური განვითარების პროგრამა მათთვის, ვისაც სურს, ლიდერობის ახალი საფეხური საკუთარი თავის უკეთ შეცნობით დაიწყოს.
+              <strong>THE HUMAN DIMENSION OF LEADERSHIP</strong> არის ინტენსიური განვითარების პროგრამა მათთვის, ვისაც სურს, ლიდერობის ახალი საფეხური საკუთარი თავის უკეთ შეცნობით დაიწყოს.
             </p>
             <p class="body-ka" data-i18n="p2.b4">
               ეს არ არის მხოლოდ მენეჯერული უნარების გაუმჯობესების კურსი. ეს არის ინტელექტუალური, ფსიქოლოგიური და პიროვნული განვითარების პროცესი, რომელიც ადამიანს ეხმარება, უფრო ღრმად აზროვნებდეს, უკეთ იცნობდეს საკუთარ თავს, აფართოებდეს ხედვის არეალს და გაცნობიერებულად იყენებდეს საკუთარ გავლენას.
@@ -211,7 +239,7 @@
         </div>
         <footer class="page-footer">
           <span class="footer-left">Metaphora</span>
-          <span class="footer-right">The Human Side of Leadership</span>
+          <span class="footer-right">The Human Dimension of Leadership</span>
         </footer>
       </section>
 
@@ -237,7 +265,7 @@
             </p>
 
             <blockquote class="pull-quote" data-i18n="p3.quote">
-              ლიდერი ვერ შექმნის განვითარებულ გარემოს, თუ თავად არ არის მზად განვითარებისთვის.
+              ლიდერი ვერ შექმნის განმავითარებელ გარემოს, თუ თავად არ არის მზად განვითარებისთვის.
             </blockquote>
 
             <p class="body-ka" data-i18n="p3.b2">
@@ -263,6 +291,7 @@
           </div>
 
           <h2 class="display-en section-title-en">A New Level of Personal<br />and Professional Growth</h2>
+          <p class="section-sub-ka" data-i18n="p4.sub_ka">პიროვნული და პროფესიული განვითარების ახალი საფეხური</p>
 
           <p class="lead-ka section-intro" data-i18n="p4.intro">
             პროგრამის მიზანია, მონაწილეს მისცეს შესაძლებლობა, გადავიდეს პიროვნული და პროფესიული განვითარების ახალ საფეხურზე — გახდეს არა მხოლოდ უფრო ეფექტიანი ხელმძღვანელი, არამედ უფრო გაცნობიერებული, ინტელექტუალურად მოქნილი, თავდაჯერებული, ემოციურად მომწიფებული და შინაგანად ძლიერი ადამიანი.
@@ -282,7 +311,7 @@
         </div>
         <footer class="page-footer">
           <span class="footer-left">03</span>
-          <span class="footer-right">The Human Side of Leadership</span>
+          <span class="footer-right">The Human Dimension of Leadership</span>
         </footer>
       </section>
 
@@ -299,7 +328,7 @@
           <h2 class="display-en section-title-en">Who Is This<br />Program For?</h2>
 
           <p class="body-ka section-intro" data-i18n="p5.intro">
-            პროგრამა განკუთვნილია ადამიანებისთვის, რომლებსაც უკვე აქვთ პროფესიული გამოცდილება და ლიდერული პასუხისმგებლობა — ან მზად არიან უფრო ფართო პასუხისმგებლობისთვის.
+            პროგრამა განკუთვნილია ადამიანებისთვის, რომლებსაც უკვე აქვთ პროფესიული გამოცდილება და ლიდერული პასუხისმგებლობა და მზად არიან უფრო დიდი პასუხისმგებლობისთვის.
           </p>
 
           <ul class="diamond-list">
@@ -374,7 +403,7 @@
         </div>
         <footer class="page-footer">
           <span class="footer-left">05</span>
-          <span class="footer-right">The Human Side of Leadership</span>
+          <span class="footer-right">The Human Dimension of Leadership</span>
         </footer>
       </section>
 
@@ -394,7 +423,7 @@
             <div class="dim-col">
               <p class="dim-part">Part I</p>
               <h3 class="dim-en">The Inner<br />Leader</h3>
-              <p class="dim-ka" data-i18n="p7.p1_sub">ლიდერი საკუთარ თავთან</p>
+              <p class="dim-ka" data-i18n="p7.p1_sub">შინაგანი ლიდერი</p>
               <p class="body-ka" data-i18n="p7.p1_desc">
                 პირველი მოდული ეძღვნება ლიდერის შინაგან სამყაროს: თვითშემეცნებას, პიროვნულ მექანიზმებს, ემოციებს, აზროვნებას, გადაწყვეტილებებსა და შინაგან რესურსებს.
               </p>
@@ -404,7 +433,7 @@
             <div class="dim-col">
               <p class="dim-part">Part II</p>
               <h3 class="dim-en">The Human Side<br />of Leadership</h3>
-              <p class="dim-ka" data-i18n="p7.p2_sub">ლიდერი ადამიანებთან და ორგანიზაციასთან</p>
+              <p class="dim-ka" data-i18n="p7.p2_sub">ლიდერობის ადამიანური მხარე</p>
               <p class="body-ka" data-i18n="p7.p2_desc">
                 მეორე მოდული ყურადღებას ამახვილებს ადამიანის ფსიქოლოგიაზე, ჯგუფურ პროცესებზე, ურთიერთობებზე, გავლენაზე, ორგანიზაციულ კულტურასა და ლიდერის პასუხისმგებლობაზე.
               </p>
@@ -436,7 +465,7 @@
             <h2 class="display-en split-title-en">Experience,<br />Not Just Theory</h2>
 
             <p class="body-ka" style="font-size: 11.4px; line-height: 1.56;" data-i18n="p8.intro">
-              პროგრამა არ ეფუძნება მხოლოდ ლექციებსა და თეორიული მასალის გადაცემას. მისი მთავარი თავისებურება გამოცდილებაზე დაფუძნებული სწავლებაა — მონაწილე იკვლევს საკუთარ თავს, აკვირდება საკუთარ ქცევას, ამოწმებს შეხედულებებს, მონაწილეობს ჯგუფურ პროცესებში და სწავლობს ახალი შესაძლებლობების გამოყენებას.
+              პროგრამა არ ეფუძნება მხოლოდ ლექციებსა და თეორიული მასალის გადაცემას. მისი მთავარი ღირებულება გამოცდილებაზე დაფუძნებული სწავლებაა — მონაწილე იკვლევს საკუთარ თავს, აკვირდება საკუთარ ქცევას, ამოწმებს შეხედულებებს, მონაწილეობს ჯგუფურ პროცესებში და სწავლობს ახალი შესაძლებლობების გამოყენებას.
             </p>
 
             <ul class="diamond-list method-list">
@@ -480,28 +509,31 @@
           <div class="components-grid">
             <article class="comp-card">
               <h3 class="comp-en">Individual Leadership<br />Profile</h3>
+              <p class="comp-sub-ka" data-i18n="p9.c1_sub">ინდივიდუალური ლიდერული პროფილი</p>
               <p class="comp-ka" data-i18n="p9.c1">საკუთარი ლიდერული სტილის, ძლიერი მხარეების, განვითარების მიმართულებებისა და ადამიანებზე გავლენის გააზრება.</p>
             </article>
 
             <article class="comp-card">
               <h3 class="comp-en">Real Business<br />Cases</h3>
+              <p class="comp-sub-ka" data-i18n="p9.c2_sub">რეალური ბიზნეს ქეისები</p>
               <p class="comp-ka" data-i18n="p9.c2">რეალური მენეჯერული გამოწვევების განხილვა და სხვადასხვა პერსპექტივიდან გააზრება.</p>
             </article>
 
             <article class="comp-card">
-              <h3 class="comp-en">Personal Leadership<br />Development Plan</h3>
-              <p class="comp-ka" data-i18n="p9.c3">პირადი განვითარების პრიორიტეტებისა და სამოქმედო გეგმის ჩამოყალიბება.</p>
+              <h3 class="comp-en">Defining Personal<br />Development Priorities</h3>
+              <p class="comp-ka" data-i18n="p9.c3">პირადი განვითარების პრიორიტეტების ჩამოყალიბება.</p>
             </article>
 
             <article class="comp-card">
               <h3 class="comp-en">My Leadership<br />Philosophy</h3>
+              <p class="comp-sub-ka" data-i18n="p9.c4_sub">ჩემი ლიდერული ფილოსოფია</p>
               <p class="comp-ka" data-i18n="p9.c4">საკუთარი ლიდერული ღირებულებების, პრინციპებისა და გრძელვადიანი ხედვის ჩამოყალიბება.</p>
             </article>
           </div>
         </div>
         <footer class="page-footer">
           <span class="footer-left">08</span>
-          <span class="footer-right">The Human Side of Leadership</span>
+          <span class="footer-right">The Human Dimension of Leadership</span>
         </footer>
       </section>
 
@@ -518,6 +550,7 @@
           </div>
 
           <h2 class="display-en section-title-en">A Challenge<br />for Growth</h2>
+          <p class="section-sub-ka" data-i18n="p10.sub_ka">გამოწვევა, როგორც ზრდის შესაძლებლობა</p>
 
           <p class="challenge-lead" data-i18n="p10.lead">
             ეს პროგრამა არ არის მათთვის, ვისაც მხოლოდ ახალი სერტიფიკატის მიღება სურს.
@@ -525,7 +558,7 @@
 
           <div class="challenge-stack">
             <p class="body-ka" data-i18n="p10.b1">
-              <strong>THE HUMAN SIDE OF LEADERSHIP</strong> მოითხოვს სერიოზულ ჩართულობას, დროს, კონცენტრაციას, ინტელექტუალურ აქტიურობასა და საკუთარ თავთან გულწრფელ მუშაობას.
+              <strong>THE HUMAN DIMENSION OF LEADERSHIP</strong> მოითხოვს სერიოზულ ჩართულობას, დროს, კონცენტრაციას, ინტელექტუალურ აქტიურობასა და საკუთარ თავთან გულწრფელ მუშაობას.
             </p>
             <p class="body-ka" data-i18n="p10.b2">
               მონაწილეებს მოუწევთ საკუთარი შეხედულებების გადახედვა, რთული საკითხების გაანალიზება, განსხვავებული მოსაზრებების მოსმენა და მიღებული ცოდნის რეალურ პროფესიულ გარემოში გამოყენება.
@@ -534,7 +567,7 @@
               პროგრამა ეფუძნება კონფიდენციალურობას, ურთიერთპატივისცემასა და პირადი საზღვრების დაცვას.
             </p>
             <p class="body-ka" style="color: var(--cream);" data-i18n="p10.b4">
-              აქ არავინ მიიღებს მზა პასუხებს ყველა კითხვაზე. მონაწილეები ისწავლიან, როგორ დასვან უკეთესი კითხვები, დაინახონ მეტი შესაძლებლობა და მიიღონ გაცნობიერებული გადაწყვეტილებები.
+              აქ ვერავინ ვერ მიიღებს ყველა კითხვაზე მზა პასუხს. მონაწილეები ისწავლიან ღრმა, ღირებული კითხვების დასმას, შეძლებენ დაინახონ მეტი შესაძლებლობა და მიიღონ გაცნობიერებული გადაწყვეტილებები.
             </p>
           </div>
         </div>
@@ -566,7 +599,7 @@
               <h2 class="author-name-en">Lali<br />Badridze</h2>
               <p class="author-name-ka" data-i18n="p11.name_sub">ლალი ბადრიძე</p>
               <p class="author-roles" data-i18n="p11.roles">
-                ბიზნესის ადმინისტრირების მაგისტრი (MBA), საერთაშორისო სერტიფიკატის მფლობელი ფსიქოთერაპევტი, კორპორატიული ტრენერი და სამოტივაციო სპიკერი.
+                ბიზნესის ადმინისტრირების მაგისტრი (MBA), საერთაშორისო აკრედიტაციის ფსიქოთერაპევტი, კორპორატიული ტრენერი და სამოტივაციო სპიკერი.
               </p>
 
               <div class="author-bio">
@@ -574,7 +607,7 @@
                   საქართველოს პოზიტიური ფსიქოთერაპიის ასოციაციის პრეზიდენტი, IDC-ის — ვისბადენის აკადემიის ოფიციალური ცენტრის დირექტორი, აგრეთვე პიროვნული და ორგანიზაციული განვითარების სივრცე „მეტაფორას“ თანადამფუძნებელი.
                 </p>
                 <p data-i18n="p11.b2">
-                  საქართველოს უნივერსიტეტის ლექტორი, კურსის „წარმატების მიღწევის ფსიქოლოგია“ ავტორი და წამყვანი.
+                  საქართველოს უნივერსიტეტის ლექტორი, კურსის „წარმატების მიღწევის ფსიქოლოგია“ წამყვანი.
                 </p>
                 <p data-i18n="p11.b3">
                   გაცნობიერებული ლიდერობის, არაცნობიერი მენეჯმენტისა და ორგანიზაციული ფსიქოლოგიის მიმართულებით სასერტიფიკატო პროგრამების ავტორი.
@@ -585,14 +618,14 @@
         </div>
         <footer class="page-footer">
           <span class="footer-left">10</span>
-          <span class="footer-right">The Human Side of Leadership</span>
+          <span class="footer-right">The Human Dimension of Leadership</span>
         </footer>
       </section>
 
       <!-- ===============================================================
-           PAGE 12 — 10 / პროგრამის ავტორები (ქეთევან ჟვანია-ტაისონი)
+           PAGE 12 — 10 / პროგრამის ავტორები (ქეთი ჟვანია-ტაისონი)
            =============================================================== -->
-      <section class="page" data-page="12" data-title-ka="10 · ავტორები — ქეთი ჟვანია-ტაისონი" data-title-en="10 · Authors — Ketevan Zhvania-Tyson">
+      <section class="page" data-page="12" data-title-ka="10 · ავტორები — ქეთი ჟვანია-ტაისონი" data-title-en="10 · Authors — Keti Zhvania-Tyson">
         <div class="page-inner">
           <div class="eyebrow">
             <span class="eyebrow-num">10</span>
@@ -601,15 +634,15 @@
 
           <div class="author-layout">
             <div class="author-portrait">
-              <img src="assets/keti-zhvania-tyson.jpg" alt="ქეთევან (ქეთი) ჟვანია-ტაისონი" style="object-position: center 22%;" />
+              <img src="assets/keti-zhvania-tyson.jpg" alt="ქეთი ჟვანია-ტაისონი" style="object-position: center 22%;" />
               <div class="author-monogram">KZ</div>
               <div class="author-monogram-line"></div>
-              <span class="author-monogram-sub">Ketevan Zhvania-Tyson</span>
+              <span class="author-monogram-sub">Keti Zhvania-Tyson</span>
             </div>
 
             <div>
-              <h2 class="author-name-en">Ketevan (Keti)<br />Zhvania-Tyson</h2>
-              <p class="author-name-ka" data-i18n="p11b.name_sub">ქეთევან (ქეთი) ჟვანია-ტაისონი</p>
+              <h2 class="author-name-en">Keti<br />Zhvania-Tyson</h2>
+              <p class="author-name-ka" data-i18n="p11b.name_sub">ქეთი ჟვანია-ტაისონი</p>
               <p class="author-roles" data-i18n="p11b.roles">
                 პიროვნული და ორგანიზაციული განვითარების ტრენერი · ფასილიტატორი · ქოუჩი და სასწავლო გამოცდილების დიზაინერი
               </p>
@@ -675,10 +708,7 @@
             </div>
             <div class="detail-row">
               <span class="detail-key" data-i18n="p12.k6">ინვესტიცია</span>
-              <span class="detail-val" data-i18n="p12.v6">
-                2,500 ლარი
-                <span class="detail-sub">+ დღგ</span>
-              </span>
+              <span class="detail-val" data-i18n="p12.v6">2,950 ლ.</span>
             </div>
             <div class="detail-row">
               <span class="detail-key" data-i18n="p12.k7">მიღება</span>
@@ -706,28 +736,34 @@
         <img class="page-bg-img" src="assets/calm-horizon.jpg" alt="" aria-hidden="true" />
         <div class="ambient-scrim" aria-hidden="true"></div>
         <div class="reflection-content">
-          <p class="cover-kicker">The Leader Behind the Role</p>
+          <div>
+            <p class="cover-kicker">The Leader Behind the Role</p>
+            <p class="reflection-sub-ka" data-i18n="p13.sub_ka">ლიდერი პროფესიის მიღმა — ნამდვილი ლიდერობა საკუთარი თავის შეცნობით იწყება</p>
+          </div>
 
           <div class="reflection-body">
-            <p class="body-ka" style="color: var(--cream); font-size: 13px;" data-i18n="p13.b1">
-              შესაძლოა, უკვე იცოდე, როგორ მართო ბიზნესი, როგორ მიიღო გადაწყვეტილებები, როგორ შექმნა სტრატეგია და როგორ მიაღწიო შედეგებს.
+            <p class="body-ka" style="color: var(--cream); font-size: 12.2px;" data-i18n="p13.b1">
+              ალბათ შენ უკვე იცი, როგორ მართო ბიზნესი, როგორ მიიღო გადაწყვეტილებები, როგორ შექმნა სტრატეგია და როგორ მიაღწიო შედეგებს.
             </p>
             <p class="reflection-q" data-i18n="p13.q">
               მაგრამ რამდენად კარგად იცნობ ადამიანს, რომელიც ამ ყველაფერს აკეთებს?<br />
-              რამდენად იცი, რა განსაზღვრავს შენს რეაქციებს, არჩევანს, ურთიერთობებსა და გავლენას?
+              რამდენად იცი, თუ რა განსაზღვრავს შენს რეაქციებს, არჩევანს, ურთიერთობებსა და გავლენას?
             </p>
-            <p class="body-ka" style="font-size: 12px;" data-i18n="p13.b2">
-              ლიდერობა არ მთავრდება მაშინ, როდესაც სხვების მართვას სწავლობ. სწორედ მაშინ იწყება უფრო მნიშვნელოვანი პროცესი: საკუთარი თავის განვითარება.
+            <p class="body-ka" style="font-size: 11.4px;" data-i18n="p13.b2">
+              ლიდერობა არ მთავრდება მაშინ, როდესაც სხვების მართვას სწავლობ. სწორედ მაშინ იწყება უფრო მნიშვნელოვანი პროცესი: საკუთარი თავის უკეთ გაცნობა და განვითარება.
             </p>
             <h2 class="reflection-motto">Leadership<br />Begins Within.</h2>
-            <p class="body-ka" style="font-size: 11.8px;" data-i18n="p13.b3">
-              <strong>THE HUMAN SIDE OF LEADERSHIP</strong> არის მოწვევა მათთვის, ვისაც სურს, პროფესიულ წარმატებას პიროვნული სიმწიფე, ინტელექტუალური განვითარება და ადამიანური სიღრმე შემატოს.
+            <p class="body-ka" style="font-size: 11.2px;" data-i18n="p13.b3">
+              <strong>THE HUMAN DIMENSION OF LEADERSHIP</strong> არის გამოწვევა მათთვის, ვინც მზად არის, გასცდეს ჩვეული წარმატების საზღვრებს და საკუთარი თავისა და ლიდერობის სრულიად ახალი შესაძლებლობები აღმოაჩინოს.
+            </p>
+            <p class="body-ka" style="font-size: 11px;" data-i18n="p13.b4">
+              ეს არ არის უბრალოდ განვითარების პროგრამა — ეს არის თამამი, ავანტიურისტული თავგადასავალი, სავსე ექსპერიმენტებით, მოულოდნელი გამოცდილებებით, არასტანდარტული აქტივობებით, იმპროვიზაციით, ინტელექტუალური პროვოკაციებითა და უჩვეულო გამოწვევებით.
             </p>
           </div>
 
           <p class="reflection-closing" data-i18n="p13.closing">
-            რადგან ორგანიზაციის განვითარება იწყება ადამიანების განვითარებით.<br />
-            და ლიდერის განვითარება იწყება საკუთარი თავით.
+            ორგანიზაციის განვითარება იწყება ადამიანების განვითარებით და ლიდერის განვითარება იწყება საკუთარი თავით.<br />
+            <strong>აქ ლიდერობა არ ისწავლება — აქ საკუთარ თავში მისი აღმოჩენა ხდება.</strong>
           </p>
         </div>
       </section>
@@ -799,6 +835,6 @@
     <button class="nav-pill" id="nextBtn" type="button">შემდეგი →</button>
   </nav>
 
-  <script src="app.js?v=20261202c"></script>
+  <script src="app.js?v=20261203"></script>
 </body>
 </html>

@@ -36,6 +36,7 @@
   const tocOpenLabel = document.getElementById('tocOpenLabel');
   const tocCloseBtn = document.getElementById('tocCloseBtn');
   const brandHomeBtn = document.getElementById('brandHomeBtn');
+  const replaySealBtn = document.getElementById('replaySealBtn');
   const restartBtn = document.getElementById('restartBtn');
   const sealOverlay = document.getElementById('sealOverlay');
   const envelopeScene = document.getElementById('envelopeScene');
@@ -44,6 +45,7 @@
   const envHint = document.getElementById('envHint');
   const envFlyerKa = document.getElementById('envFlyerKa');
 
+  const replaySealLabel = replaySealBtn ? replaySealBtn.querySelector('span') : null;
   let currentPage = 1;
   let mode = 'booklet'; // 'booklet' | 'scroll'
   let spreadMode = false;
@@ -62,20 +64,21 @@
     'p1.subtitle': 'From Self-Discovery to the Development<br />of People and Organizations',
 
     'p2.eyebrow': 'Program Concept',
-    'p2.title': 'Leadership<br />Begins Within.',
+    'p2.title': 'Leadership Begins From<br />Your Inner Core.',
     'p2.lead': 'Leadership is far more than a title, a status, or the authority to make decisions.',
     'p2.b1': 'Behind every leader stands a human being — shaped by personal experience, values, beliefs, emotions, patterns of thought, and often unconscious behavioral mechanisms.',
     'p2.b2': 'It is this inner world that determines how a leader makes decisions, connects with people, responds to crisis, and shapes the environment for those around them.',
-    'p2.b3': '<strong>THE HUMAN SIDE OF LEADERSHIP</strong> is an intensive development program for those who wish to begin the next stage of their leadership through deeper self-understanding.',
+    'p2.b3': '<strong>THE HUMAN DIMENSION OF LEADERSHIP</strong> is an intensive development program for those who wish to begin the next stage of their leadership through deeper self-understanding.',
     'p2.b4': 'This is not merely a course in managerial skills. It is an intellectual, psychological, and personal development journey that empowers individuals to think more deeply, know themselves more clearly, broaden their perspective, and exercise their influence consciously.',
 
     'p3.eyebrow': 'Core Philosophy',
     'p3.sub': 'Beyond Title and Status',
     'p3.b1': 'Who is the person behind the title and professional status? What drives their decisions? What governs their reactions? How does personal experience shape their relationships? Where lie their greatest strengths — and what remains unseen?',
-    'p3.quote': 'A leader cannot cultivate a thriving environment without first being ready to evolve from within.',
+    'p3.quote': 'A leader cannot cultivate a growth-oriented environment without first being ready to evolve from within.',
     'p3.b2': 'Self-awareness is more than listing strengths and weaknesses. It is a conscious understanding of one’s own thinking, emotions, values, and behavioral patterns.',
 
     'p4.eyebrow': 'Program Objective',
+    'p4.sub_ka': 'Personal &amp; Professional Growth',
     'p4.intro': 'The program empowers participants to step into a new dimension of personal and professional growth — becoming not only more effective executives, but more self-aware, intellectually agile, confident, emotionally mature, and inwardly resilient individuals.',
     'p4.kicker': 'The program cultivates:',
     'p4.l1': 'Critical, analytical, and strategic thinking;',
@@ -87,7 +90,7 @@
     'p4.l7': 'The ability to foster the growth of people and organizations.',
 
     'p5.eyebrow': 'Target Audience',
-    'p5.intro': 'Designed for professionals who already carry leadership responsibility — or are preparing to step into a broader sphere of influence.',
+    'p5.intro': 'Designed for professionals who already carry leadership experience and responsibility, and are ready for even greater responsibility.',
     'p5.l1': 'Company founders and business owners;',
     'p5.l2': 'CEOs and managing directors;',
     'p5.l3': 'Board members and senior advisors;',
@@ -112,16 +115,16 @@
     'p6.c6_d': 'Developing high-trust teams, shaping healthy organizational culture, and creating spaces where people take ownership and initiative.',
 
     'p7.eyebrow': 'Program Architecture',
-    'p7.p1_sub': 'The Leader Within',
+    'p7.p1_sub': 'The Inner Leader',
     'p7.p1_desc': 'The first module explores the leader’s inner landscape: self-awareness, personal patterns, emotions, cognition, decision-making, and inner resources.',
     'p7.p1_meta': '6 Sessions',
-    'p7.p2_sub': 'The Leader with People &amp; Organization',
+    'p7.p2_sub': 'The Human Side of Leadership',
     'p7.p2_desc': 'The second module focuses on human psychology, group dynamics, relationships, influence, organizational culture, and the responsibility of leadership.',
     'p7.p2_meta': '6 Sessions',
     'p7.banner': '12 Intensive Sessions &nbsp;·&nbsp; 36 Hours Total',
 
     'p8.eyebrow': 'Methodology',
-    'p8.intro': 'This program goes far beyond lectures and theory. Its defining strength is experiential learning — participants examine themselves, observe their own behavior, test assumptions, engage in group dynamics, and practice new ways of leading.',
+    'p8.intro': 'This program goes far beyond lectures and theory. Its defining value is experiential learning — participants examine themselves, observe their own behavior, test assumptions, engage in group dynamics, and practice new ways of leading.',
     'p8.l1': 'Psychological and psychotherapeutic methods for self-discovery;',
     'p8.l2': 'Art-therapeutic and creative techniques;',
     'p8.l3': 'Elements of psychodrama;',
@@ -133,23 +136,27 @@
     'p8.disclaimer': 'All applied methods serve personal and leadership development and do not constitute clinical psychotherapy.',
 
     'p9.eyebrow': 'Signature Components',
+    'p9.c1_sub': 'Your Leadership Mirror',
     'p9.c1': 'A clear understanding of your leadership style, core strengths, growth edges, and real impact on others.',
+    'p9.c2_sub': 'Executive Dilemmas in Action',
     'p9.c2': 'Exploring real-world executive dilemmas and reframing challenges from multiple strategic and human angles.',
-    'p9.c3': 'Defining clear personal development priorities and an actionable roadmap for sustained growth.',
+    'p9.c3': 'Clarifying and structuring your personal priorities for sustained leadership development.',
+    'p9.c4_sub': 'Guiding Principles &amp; Vision',
     'p9.c4': 'Articulating your own leadership values, guiding principles, and long-term personal vision.',
 
     'p10.eyebrow': 'Program Intensity',
+    'p10.sub_ka': 'Challenge as an Opportunity for Growth',
     'p10.lead': 'This program is not for those simply seeking another certificate.',
-    'p10.b1': '<strong>THE HUMAN SIDE OF LEADERSHIP</strong> calls for genuine commitment, time, focus, intellectual engagement, and honest work with oneself.',
+    'p10.b1': '<strong>THE HUMAN DIMENSION OF LEADERSHIP</strong> calls for genuine commitment, time, focus, intellectual engagement, and honest work with oneself.',
     'p10.b2': 'Participants will question established assumptions, analyze complex dilemmas, listen deeply to contrasting viewpoints, and translate insights directly into their professional environments.',
     'p10.b3': 'The program is grounded in strict confidentiality, mutual respect, and the protection of personal boundaries.',
-    'p10.b4': 'No one receives pre-packaged answers here. Instead, participants learn to ask sharper questions, see broader possibilities, and make truly conscious decisions.',
+    'p10.b4': 'No one receives pre-packaged answers to every question here. Instead, participants learn to ask deep, meaningful questions, see broader possibilities, and make truly conscious decisions.',
 
     'p11.eyebrow': 'Program Authors',
     'p11.name_sub': 'Program Co-Author &amp; Lead Facilitator',
-    'p11.roles': 'Master of Business Administration (MBA), Internationally Certified Psychotherapist, Corporate Trainer, and Motivational Speaker.',
+    'p11.roles': 'Master of Business Administration (MBA), Internationally Accredited Psychotherapist, Corporate Trainer, and Motivational Speaker.',
     'p11.b1': 'President of the Positive Psychotherapy Association of Georgia, Director of IDC — Official Center of the Wiesbaden Academy of Psychotherapy, and Co-founder of Metaphora, a space for personal and organizational development.',
-    'p11.b2': 'Lecturer at the University of Georgia; author and lead instructor of the course “The Psychology of Achieving Success.”',
+    'p11.b2': 'Lecturer at the University of Georgia; lead instructor of the course “The Psychology of Achieving Success.”',
     'p11.b3': 'Author of certificate programs in conscious leadership, unconscious management, and organizational psychology.',
 
     'p11b.eyebrow': 'Program Authors',
@@ -171,17 +178,19 @@
     'p12.k5': 'Location',
     'p12.v5': 'Metaphora, Tbilisi',
     'p12.k6': 'Investment',
-    'p12.v6': '2,500 GEL<span class="detail-sub">+ VAT</span>',
+    'p12.v6': '2,950 GEL',
     'p12.k7': 'Admission',
     'p12.v7': 'Application &amp; Personal Interview',
     'p12.lim_k': 'Limited Seats',
     'p12.lim_d': 'The cohort is carefully curated through individual applications and a personal interview with the program author.',
 
-    'p13.b1': 'You may already know how to run a business, make strategic decisions, build plans, and deliver results.',
+    'p13.sub_ka': 'True leadership begins with knowing yourself',
+    'p13.b1': 'Perhaps you already know how to run a business, make strategic decisions, build plans, and deliver results.',
     'p13.q': 'Yet how well do you truly know the person doing all of it?<br />How clearly do you understand what shapes your reactions, choices, relationships, and influence?',
-    'p13.b2': 'Leadership does not end when you master managing others. That is precisely where the deeper journey begins: developing yourself.',
-    'p13.b3': '<strong>THE HUMAN SIDE OF LEADERSHIP</strong> is an invitation for those who wish to enrich professional achievement with personal maturity, intellectual depth, and human clarity.',
-    'p13.closing': 'Because organizational growth begins with the growth of people.<br />And a leader’s growth begins within.',
+    'p13.b2': 'Leadership does not end when you master managing others. That is precisely where the deeper journey begins: getting to know and developing yourself.',
+    'p13.b3': '<strong>THE HUMAN DIMENSION OF LEADERSHIP</strong> is a challenge for those ready to move beyond conventional success and uncover entirely new dimensions of themselves and their leadership.',
+    'p13.b4': 'This is not simply a development course — it is a bold, adventurous journey filled with experiments, unexpected experiences, unconventional activities, improvisation, intellectual provocations, and rare challenges.',
+    'p13.closing': 'Organizational growth begins with the growth of people, and a leader’s growth begins within.<br /><strong>Here leadership is not taught — here it is discovered within yourself.</strong>',
 
     'p14.tagline': 'A space for ideas, people, and new possibilities for growth.'
   };
@@ -334,7 +343,8 @@
   function playPageNarration(pageNum, lang) {
     stopPageNarration();
     if (!soundEnabled || isSealed || mode !== 'booklet') return;
-    const file = `assets/audio/${lang}/page-${String(pageNum).padStart(2, '0')}.mp3`;
+    const cacheBust = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? `&cb=${Date.now()}` : '';
+    const file = `assets/audio/${lang}/page-${String(pageNum).padStart(2, '0')}.mp3?v=4${cacheBust}`;
     try {
       if (!pageVoiceAudio) {
         pageVoiceAudio = new Audio();
@@ -391,6 +401,8 @@
     'h2',
     '.cover-title-ka',
     '.split-title-ka',
+    '.section-sub-ka',
+    '.reflection-sub-ka',
     '.cover-subtitle',
     '.cover-motto',
     '.cover-program-type',
@@ -410,6 +422,7 @@
     '.dim-meta',
     '.summary-banner',
     '.comp-en',
+    '.comp-sub-ka',
     '.comp-ka',
     '.author-name-ka',
     '.author-roles',
@@ -615,6 +628,7 @@
       langToggleBtn.title = currentLang === 'ka' ? 'Switch to English' : 'ქართულზე გადასვლა';
     }
     if (spreadToggleLabel) spreadToggleLabel.textContent = t.spread;
+    if (replaySealLabel) replaySealLabel.textContent = currentLang === 'en' ? 'Seal' : 'ბეჭედი';
     if (tocOpenLabel) tocOpenLabel.textContent = 'Contents · სარჩევი';
     if (tocTitle) tocTitle.textContent = 'Contents · სარჩევი';
     prevBtn.textContent = t.prev;
@@ -951,62 +965,105 @@
       snapGain.connect(ctx.destination);
       snapSrc.start(t);
 
-      // Soft paper slide as flyer rises (at +0.72s)
-      const slideLen = Math.floor(ctx.sampleRate * 0.42);
+      // Soft paper slide as flyer rises (at +0.82s)
+      const slideLen = Math.floor(ctx.sampleRate * 0.48);
       const slideBuf = ctx.createBuffer(1, slideLen, ctx.sampleRate);
       const slideData = slideBuf.getChannelData(0);
       for (let i = 0; i < slideLen; i++) {
         const env = Math.sin((i / slideLen) * Math.PI);
-        slideData[i] = (Math.random() * 2 - 1) * env * 0.12;
+        slideData[i] = (Math.random() * 2 - 1) * env * 0.13;
       }
       const slideSrc = ctx.createBufferSource();
       slideSrc.buffer = slideBuf;
       const lp = ctx.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(950, t + 0.72);
+      lp.frequency.setValueAtTime(980, t + 0.82);
       const slideGain = ctx.createGain();
-      slideGain.gain.setValueAtTime(0.18, t + 0.72);
+      slideGain.gain.setValueAtTime(0.18, t + 0.82);
       slideSrc.connect(lp);
       lp.connect(slideGain);
       slideGain.connect(ctx.destination);
-      slideSrc.start(t + 0.72);
+      slideSrc.start(t + 0.82);
     } catch (_) {}
   }
 
+  let sealTimers = [];
+  function clearSealTimers() {
+    sealTimers.forEach((id) => clearTimeout(id));
+    sealTimers = [];
+  }
+
   function dismissEnvelopeImmediately() {
+    clearSealTimers();
     isSealed = false;
     sealOpening = false;
     document.body.classList.remove('is-sealed');
     if (sealOverlay) sealOverlay.classList.add('is-hidden');
   }
 
+  function resetEnvelopeState() {
+    clearSealTimers();
+    finishAllTyping();
+    stopPageNarration();
+    sealOpening = false;
+    isSealed = true;
+    currentPage = 1;
+    if (envelopeScene) {
+      envelopeScene.classList.remove(
+        'state-press',
+        'state-cracking',
+        'state-flap-open',
+        'state-rising',
+        'state-expand'
+      );
+    }
+    document.body.classList.add('is-sealed');
+    if (sealOverlay) sealOverlay.classList.remove('is-hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   function triggerSealOpen() {
     if (!isSealed || sealOpening || !envelopeScene || !sealOverlay) return;
     sealOpening = true;
+    clearSealTimers();
     preloadClickBuffers();
     playWaxCrackSound();
 
-    // 1. Crack & break the wax seal
-    envelopeScene.classList.add('state-cracking');
+    // 1. Tactile press & glowing SVG fracture crack
+    envelopeScene.classList.add('state-press');
 
-    // 2. Open the envelope flap in 3D
-    setTimeout(() => {
+    // 2. Wax seal shatters into 3 shards + 14 falling crumbs + shockwave
+    sealTimers.push(setTimeout(() => {
+      envelopeScene.classList.add('state-cracking');
+    }, 140));
+
+    // 3. Top triangular flap hinges open in 3D revealing gold foil inner lining
+    sealTimers.push(setTimeout(() => {
       envelopeScene.classList.add('state-flap-open');
-    }, 340);
+    }, 430));
 
-    // 3. Flyer glides upward out of the envelope
-    setTimeout(() => {
+    // 4. Full-art flyer card glides upward out of the pocket
+    sealTimers.push(setTimeout(() => {
       envelopeScene.classList.add('state-rising');
-    }, 760);
+    }, 840));
 
-    // 4. Seamless transition into Page 1 + start Metaphora typewriter
-    setTimeout(() => {
-      envelopeScene.classList.add('state-reveal');
+    // 5. Envelope recedes & flyer expands smoothly toward Page 01
+    sealTimers.push(setTimeout(() => {
+      envelopeScene.classList.add('state-expand');
+    }, 1500));
+
+    // 6. Seamless reveal into interactive Page 01 + Metaphora typewriter & narration
+    sealTimers.push(setTimeout(() => {
       document.body.classList.remove('is-sealed');
       sealOverlay.classList.add('is-hidden');
       isSealed = false;
+      sealOpening = false;
       render(true);
-    }, 1520);
+    }, 2050));
+  }
+
+  if (replaySealBtn) {
+    replaySealBtn.addEventListener('click', resetEnvelopeState);
   }
 
   if (waxSealBtn) {
@@ -1148,7 +1205,7 @@
             fullName,
             dob: '—',
             phone: formattedPhone,
-            course: 'The Human Side of Leadership — Metaphora (ვირტუალური ბუკლეტი)',
+            course: 'The Human Dimension of Leadership — Metaphora (ვირტუალური ბუკლეტი)',
             type: 'registration',
             timestamp: new Date().toISOString(),
             event_id: eventId,
