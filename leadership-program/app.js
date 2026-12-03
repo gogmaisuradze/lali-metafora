@@ -344,7 +344,7 @@
     stopPageNarration();
     if (!soundEnabled || isSealed || mode !== 'booklet') return;
     const cacheBust = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? `&cb=${Date.now()}` : '';
-    const file = `assets/audio/${lang}/page-${String(pageNum).padStart(2, '0')}.mp3?v=4${cacheBust}`;
+    const file = `assets/audio/${lang}/page-${String(pageNum).padStart(2, '0')}.mp3?v=5${cacheBust}`;
     try {
       if (!pageVoiceAudio) {
         pageVoiceAudio = new Audio();
